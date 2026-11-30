@@ -79,6 +79,7 @@ section { margin: 40px 0; }
 .sprog .pt.on { background: var(--a1); border-color: var(--a1); }
 .squal .pt.on { background: var(--a3); border-color: var(--a3); }
 .svid .pt.on { background: var(--a4); border-color: var(--a4); }
+.sass .pt.on { background: var(--a5); border-color: var(--a5); }
 .kpi-med .med-rot, .card-rod .med-rot, .aval-meds .med-rot { min-width: 118px; }
 .med-v { font-weight: 600; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 

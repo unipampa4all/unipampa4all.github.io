@@ -313,8 +313,8 @@
     </div>
     <label>Entrega atrasada vale
       <select id="peso">
-        <option value="0.75">75%</option>
-        <option value="0.5" selected>50%</option>
+        <option value="0.75" selected>75%</option>
+        <option value="0.5">50%</option>
         <option value="0.25">25%</option>
         <option value="0">0%</option>
       </select>
@@ -353,7 +353,7 @@
 
   <section class="notas" aria-labelledby="titulo-criterios">
     <h2 id="titulo-criterios">Critérios</h2>
-    <p><strong>Pontuação estimada de assiduidade (0 a 10)</strong> = 10 × (entregas no prazo + peso × entregas atrasadas) ÷ atividades consideradas. O peso padrão da entrega atrasada é 50%. Não é nota definitiva nem reprovativa: é um indicador da regularidade das entregas e entra na avaliação final apenas como um componente de peso pequeno.</p>
+    <p><strong>Pontuação estimada de assiduidade (0 a 10)</strong> = 10 × (entregas no prazo + peso × entregas atrasadas) ÷ atividades consideradas. O peso padrão da entrega atrasada é 75%. Não é nota definitiva nem reprovativa: é um indicador da regularidade das entregas e entra na avaliação final apenas como um componente de peso pequeno.</p>
     <p><strong>Percentuais</strong>: regulares, atrasadas e inexistentes sobre o total de atividades consideradas de cada aluno; somam 100%.</p>
     <p id="obs"></p>
   </section>
@@ -382,7 +382,7 @@
     };
 
     const MESES = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
-    const estado = { turma: "LIAA", peso: 0.5, ordem: "nome", ativas: {} };
+    const estado = { turma: "LIAA", peso: 0.75, ordem: "nome", ativas: {} };
 
     const el = (tag, cls, txt) => {
       const e = document.createElement(tag);
