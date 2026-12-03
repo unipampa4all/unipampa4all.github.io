@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motoboys, TST e regulação</title>
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Análise crítica da fala do presidente do TST no Roda Viva sobre entregadores por aplicativo e a falta de regulação para quem trabalha por plataformas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<style>
+/* VOICE documento de análise, sóbrio, para leitura e discussão
+   IDEA quadro de horários suíço: tabela de quem tem qual proteção, anos em numerais grandes
+   PICTURE quadro de cobertura legal: CLT x motorista de app x entregador de app
+   COLOUR branco, preto, vermelho sinal para a ausência de regra, um cinza
+   TYPE Archivo largo 800 nos títulos + Archivo no texto
+   LAYOUT título e conclusão no alto, quadro em largura total logo abaixo; no celular, linhas empilhadas */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #0e0e0e);
+  --ink: light-dark(#111, #f2f2f2);
+  --muted: light-dark(#5c5c5c, #a8a8a8);
+  --rule: light-dark(#d6d6d6, #333);
+  --red: light-dark(#c8001f, #ff4d5e);
+  --half: light-dark(#8a8a8a, #8f8f8f);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 72px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 Archivo, "Helvetica Neue", Arial, sans-serif; overflow-x: clip; }
+a { color: inherit; text-underline-offset: 3px; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+.band { padding: clamp(28px, 4vw, 60px) max(5vw, 16px); }
+.wrap { max-width: 1180px; margin: 0 auto; }
+.top { border-top: 10px solid var(--ink); }
+.head { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: end; }
+.sum { margin: 0; border-top: 3px solid var(--ink); }
+.sum div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.sum dt { color: var(--muted); font-size: 15px; }
+.sum dd { margin: 0; font-weight: 700; text-align: right; }
+.sum .bad { flex-direction: column; gap: 2px; border-bottom: 0; }
+.sum .bad dd { text-align: left; color: var(--red); font-stretch: 112%; font-weight: 800; font-size: clamp(34px, 5vw, 46px); line-height: 1.05; }
+h1, h2, h3 { font-stretch: 112%; font-weight: 800; letter-spacing: -0.02em; line-height: 1.08; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(32px, 5vw, 50px); max-width: 22ch; }
+h2 { font-size: clamp(24px, 3vw, 32px); margin-bottom: 18px; max-width: 30ch; }
+h3 { font-size: 19px; margin-bottom: 6px; }
+p { margin: 0 0 14px; max-width: 70ch; }
+.lead { font-size: clamp(18px, 2vw, 21px); margin-top: 18px; max-width: 62ch; }
+.meta { color: var(--muted); font-size: 15px; margin-top: 14px; }
+nav.scroll { display: flex; gap: 22px; overflow-x: auto; padding: 12px max(5vw, 16px, calc((100% - 1180px) / 2)); border-block: 1px solid var(--rule); font-size: 15px; background: var(--bg); }
+nav.scroll a { flex: none; text-decoration: none; padding: 8px 0; }
+nav.scroll a:hover { text-decoration: underline; }
+@media (min-width: 900px) { nav.scroll { position: sticky; top: 0; z-index: 2; } }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 16px; }
+caption { text-align: left; font-weight: 700; font-size: 18px; padding-bottom: 10px; }
+th, td { text-align: left; vertical-align: top; padding: 12px 14px 12px 0; border-bottom: 1px solid var(--rule); }
+thead th { border-bottom: 3px solid var(--ink); font-size: 15px; }
+tbody th { font-weight: 600; width: 28%; }
+.m { display: flex; gap: 10px; align-items: baseline; }
+.m::before { content: ""; flex: none; width: 14px; height: 14px; border-radius: 50%; transform: translateY(2px); }
+.yes::before { background: var(--ink); }
+.part::before { background: linear-gradient(90deg, var(--half) 50%, transparent 50%); border: 2px solid var(--half); }
+.no { color: var(--red); font-weight: 600; }
+.no::before { border: 3px solid var(--red); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 26px; font-size: 15px; color: var(--muted); margin-top: 14px; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 4vw, 56px); }
+.sec { border-top: 1px solid var(--rule); }
+ul.plain { padding-left: 1.1em; margin: 0 0 14px; max-width: 70ch; }
+ul.plain li { margin-bottom: 8px; }
+blockquote { margin: 0 0 18px; padding-left: 16px; border-left: 3px solid var(--ink); font-size: 18px; max-width: 60ch; }
+.bars { display: grid; gap: 12px; margin: 8px 0 12px; }
+.bar { display: grid; grid-template-columns: 9.5em minmax(0, 1fr) 5.5em; gap: 12px; align-items: center; font-size: 15px; }
+.track { height: 26px; background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.fill { height: 100%; background: var(--ink); }
+.fill.r { background: repeating-linear-gradient(45deg, var(--red) 0 6px, transparent 6px 12px); }
+.val { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 700; }
+.note { font-size: 15px; color: var(--muted); }
+.tl { list-style: none; margin: 0; padding: 0; }
+.tl li { display: grid; grid-template-columns: 4.6em minmax(0, 1fr); gap: 18px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.tl .y { font-stretch: 112%; font-weight: 800; font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }
+.tl .gap .y { color: var(--red); }
+.tl p { margin: 0; }
+.nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(10em, 1fr)); gap: 18px; margin: 6px 0 22px; }
+.num b { display: block; font-stretch: 112%; font-weight: 800; font-size: clamp(34px, 5vw, 46px); line-height: 1.05; white-space: nowrap; }
+.num span { font-size: 15px; color: var(--muted); }
+.verdict { border-top: 10px solid var(--red); }
+details { border-top: 1px solid var(--rule); padding-top: 14px; }
+summary { cursor: pointer; font-weight: 700; font-size: 18px; min-height: 44px; display: flex; align-items: center; }
+.tr p { max-width: 72ch; }
+.tr time { font-variant-numeric: tabular-nums; color: var(--muted); margin-right: 8px; }
+ol.src { padding-left: 1.3em; font-size: 15px; }
+ol.src li { margin-bottom: 6px; overflow-wrap: anywhere; }
+footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--rule); }
+@media (max-width: 760px) {
+  .grid2, .head { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  table { font-size: 14px; }
+  .stack thead { display: none; }
+  .stack tr { display: grid; padding-block: 10px; border-bottom: 1px solid var(--rule); }
+  .stack th, .stack td { border: 0; padding: 4px 0; width: auto; }
+  .stack tbody th { font-size: 16px; padding-bottom: 6px; }
+  .stack td { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 10px; }
+  .stack td::before { content: attr(data-l); color: var(--muted); }
+  .stack td .m { display: flex; }
+  .bar { grid-template-columns: minmax(0, 1fr) 5em; }
+  .bar .track { grid-column: 1 / -1; grid-row: 2; }
+  .tl li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap head">
+    <div>
+    <h1>Motoboys morrem num vazio regulatório que a fala do TST aponta, mas não mede direito</h1>
+    <p class="lead">O presidente do TST acerta o diagnóstico: o pagamento por entrega premia a pressa, e o Estado não deu regras a quem trabalha por aplicativo. Mas o número que ele cita conta todos os motociclistas, não os entregadores. E o problema é mais amplo do que a fala sugere: motoristas e entregadores de plataforma, no Brasil, não têm hoje nenhuma proteção mínima garantida em lei.</p>
+    <p class="meta">Análise do reel publicado por @law.letter em 10/11/2026, com trecho da entrevista do ministro Luiz Philippe Vieira de Mello Filho ao Roda Viva (TV Cultura, 9/11/2026). Situação legal conferida em 3/12/2026.</p>
+    </div>
+    <dl class="sum">
+      <div><dt>Diagnóstico</dt><dd>Correto</dd></div>
+      <div><dt>Número citado</dt><dd>Mal atribuído</dd></div>
+      <div><dt>Mortes de entregadores</dt><dd>Sem contagem oficial</dd></div>
+      <div class="bad"><dt>Proteção permanente para quem trabalha por aplicativo</dt><dd>Nenhuma</dd></div>
+    </dl>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Seções">
+  <a href="#quadro">Quem tem proteção</a>
+  <a href="#fala">O que foi dito</a>
+  <a href="#acertos">Acertos</a>
+  <a href="#problemas">Problemas</a>
+  <a href="#lacuna">A lacuna legal</a>
+  <a href="#opcoes">Falta de opções</a>
+  <a href="#caminhos">Caminhos</a>
+  <a href="#transcricao">Transcrição</a>
+  <a href="#fontes">Fontes</a>
+</nav>
+
+<main>
+<section class="band" id="quadro" aria-labelledby="h-quadro">
+  <div class="wrap">
+    <h2 id="h-quadro">A mesma moto, a mesma rua, proteções opostas</h2>
+    <div class="scroll">
+      <table class="stack">
+        <caption>O que a lei federal garante hoje a cada um, em dezembro de 2026</caption>
+        <thead>
+          <tr><th scope="col">Proteção</th><th scope="col">Motoboy com carteira assinada</th><th scope="col">Motorista de aplicativo (carro)</th><th scope="col">Entregador de aplicativo (moto)</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Seguro contra acidentes pago pela empresa</th><td data-l="Com carteira"><span class="m yes">Sim, pelo seguro de acidente de trabalho do INSS</span></td><td data-l="Motorista app"><span class="m no">Não. O seguro exigido em lei cobre o passageiro</span></td><td data-l="Entregador app"><span class="m part">Só durante a pandemia (Lei 14.297), extinto em 2022</span></td></tr>
+          <tr><th scope="row">Previdência com contribuição da empresa</th><td data-l="Com carteira"><span class="m yes">Sim</span></td><td data-l="Motorista app"><span class="m part">Só por conta própria, como MEI ou contribuinte individual</span></td><td data-l="Entregador app"><span class="m part">Só por conta própria, como MEI ou contribuinte individual</span></td></tr>
+          <tr><th scope="row">Remuneração mínima</th><td data-l="Com carteira"><span class="m yes">Salário mínimo ou piso da categoria</span></td><td data-l="Motorista app"><span class="m no">Não. Proposta no PLP 12/2024, não votado</span></td><td data-l="Entregador app"><span class="m no">Não</span></td></tr>
+          <tr><th scope="row">Limite de jornada</th><td data-l="Com carteira"><span class="m yes">44 horas semanais</span></td><td data-l="Motorista app"><span class="m no">Não. O PLP prevê 12 horas por plataforma</span></td><td data-l="Entregador app"><span class="m no">Não</span></td></tr>
+          <tr><th scope="row">Adicional pelo risco da moto</th><td data-l="Com carteira"><span class="m yes">30% de periculosidade (Lei 12.997/2014)</span></td><td data-l="Motorista app"><span class="m no">Não se aplica a carro</span></td><td data-l="Entregador app"><span class="m no">Não</span></td></tr>
+          <tr><th scope="row">Banheiro, água e local de descanso</th><td data-l="Com carteira"><span class="m yes">Sim, pelas normas de segurança do trabalho</span></td><td data-l="Motorista app"><span class="m no">Não</span></td><td data-l="Entregador app"><span class="m part">Só durante a pandemia (art. 6º da Lei 14.297)</span></td></tr>
+          <tr><th scope="row">Regras para bloqueio e desligamento</th><td data-l="Com carteira"><span class="m yes">Sim: aviso prévio, justa causa e defesa</span></td><td data-l="Motorista app"><span class="m no">Não. Fica a critério da plataforma</span></td><td data-l="Entregador app"><span class="m no">Não. Fica a critério da plataforma</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="legend"><span class="m yes">Garantido em lei</span><span class="m part">Parcial, temporário ou pago pelo próprio trabalhador</span><span class="m no">Não existe</span></p>
+    <p class="note">Algumas plataformas oferecem seguro ou pontos de apoio por iniciativa própria, mas sem obrigação legal: podem mudar ou acabar a qualquer momento. Leis municipais pontuais também existem, sem alcance nacional.</p>
+  </div>
+</section>
+
+<section class="band sec" id="fala" aria-labelledby="h-fala">
+  <div class="wrap grid2">
+    <div>
+      <h2 id="h-fala">A fala: velocidade paga, risco de morte e um ponto de apoio feito com uma porta velha</h2>
+      <p>Em cerca de dois minutos, o ministro faz três movimentos. Primeiro, chama de "gamificação" o modelo em que correr mais rende mais. Depois, acusa a sociedade e o Estado de dez anos de inércia e cita "13.477 motoboys mortos por ano", na maioria jovens, negros e pobres sem alternativa no mercado formal. Por fim, conta a visita a um ponto de apoio em Brasília: uma porta velha sobre tijolos como mesa, a sombra de uma árvore como abrigo e o banheiro emprestado pelo comércio.</p>
+    </div>
+    <div>
+      <blockquote>"Se você correr mais, você vai ganhar mais. Só que, se você correr mais, o seu risco de morrer é muito maior."</blockquote>
+      <blockquote>"Nós achamos normal alguém oferecer um valor a mais por ele chegar mais depressa. A nossa pizza vai chegar quentinha."</blockquote>
+      <blockquote>"Tiveram que se submeter a esse tipo [de trabalho] com uma suposta autonomia."</blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="acertos" aria-labelledby="h-acertos">
+  <div class="wrap">
+    <h2 id="h-acertos">O que a fala acerta: o risco faz parte do modelo, não é só imprudência</h2>
+    <div class="grid2">
+      <div>
+        <h3>Nomeia o mecanismo</h3>
+        <p>Quem ganha por entrega precisa fazer muitas entregas por hora para ter renda. Bônus por volume e metas reforçam isso. "Gamificação" resume bem esse desenho econômico, que empurra o trabalhador para o risco.</p>
+        <h3>Põe o consumidor na cena</h3>
+        <p>A imagem da pizza quentinha divide a responsabilidade entre plataforma, Estado e cliente, que aceita a pressa como serviço normal.</p>
+      </div>
+      <div>
+        <h3>Questiona a "suposta autonomia"</h3>
+        <p>Esse é o centro da disputa jurídica: quem não escolhe preço, rota ou cliente e pode ser bloqueado por um algoritmo é mesmo autônomo?</p>
+        <h3>Mostra uma falta concreta e fácil de resolver</h3>
+        <p>Banheiro, água e um lugar para comer são o mínimo. A lei já obrigou isso uma vez, na pandemia, e deixou de obrigar quando a emergência acabou.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="problemas" aria-labelledby="h-problemas">
+  <div class="wrap">
+    <h2 id="h-problemas">Onde a fala tropeça: o número conta todos os motociclistas, e os entregadores nem são contados</h2>
+    <div class="grid2">
+      <div>
+        <div class="bars" role="img" aria-label="Mortes de motociclistas no trânsito: 13.477 em 2023 e 15.459 em 2024. Mortes de entregadores: sem contagem oficial.">
+          <div class="bar"><span>Motociclistas, 2023</span><div class="track"><div class="fill" style="width:87%"></div></div><span class="val">13.477</span></div>
+          <div class="bar"><span>Motociclistas, 2024</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="val">15.459</span></div>
+          <div class="bar"><span>Entregadores</span><div class="track"><div class="fill r" style="width:100%"></div></div><span class="val">sem dado</span></div>
+        </div>
+        <p class="note">Mortes no trânsito de condutores e passageiros de moto, segundo o SIM/DataSUS. Em 2024, foram 41,6% de todas as mortes no trânsito do país.</p>
+      </div>
+      <div>
+        <p><strong>O número está mal atribuído.</strong> 13.477 é o total de motociclistas mortos em 2023: inclui quem vai ao trabalho, quem passeia e quem viaja na garupa. Não existe série oficial que separe os entregadores. Para uma autoridade do Judiciário, o erro custa caro, porque dá a quem discorda um motivo fácil para descartar todo o argumento. A frase mais forte seria outra: o país não sabe quantos entregadores morrem, porque ninguém conta.</p>
+      </div>
+    </div>
+    <div class="grid2">
+      <div>
+        <h3>"Absoluta inércia" exagera</h3>
+        <p>Há leis para motoboys desde 2009 e um adicional de risco desde 2014, mas só para quem tem carteira assinada. A falha real é mais precisa: nada disso alcança quem trabalha por aplicativo.</p>
+        <h3>A relação causal não é medida</h3>
+        <p>A alta de mortes de motociclistas tem várias causas: a frota cresceu, há condutores sem habilitação, a fiscalização é fraca e a infraestrutura é ruim. A pressão das plataformas provavelmente pesa, mas ninguém mediu quanto. E as plataformas não costumam pagar "a mais por chegar mais depressa": pagam por entrega, o que dá na mesma por outro caminho.</p>
+      </div>
+      <div>
+        <h3>O perfil social vem sem fonte</h3>
+        <p>Jovens, negros e pobres combina com o que os estudos de saúde pública mostram sobre vítimas de moto, mas a fala apresenta isso como afirmação, não como dado.</p>
+        <h3>Há uma questão institucional</h3>
+        <p>O presidente do TST opina em público sobre um tema que chega à Justiça do Trabalho e aguarda julgamento no STF. Uns veem risco à aparência de imparcialidade, já que a Loman proíbe magistrado de opinar sobre processo pendente. Outros entendem que ele fala de política pública, não de um caso concreto. O ponto merece registro, embora não seja uma acusação.</p>
+        <h3>O recorte tira contexto</h3>
+        <p>São dois minutos escolhidos pela emoção, de uma entrevista longa. O post (77 mil curtidas) não repete nem confere o número.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="lacuna" aria-labelledby="h-lacuna">
+  <div class="wrap grid2">
+    <div>
+      <h2 id="h-lacuna">A lacuna maior: dez anos de aplicativos, nenhuma regra permanente de proteção</h2>
+      <p>O problema não é só dos motoboys. Desde que os aplicativos chegaram, o Brasil regulou o serviço, mas não o trabalho. A Lei 13.640/2018 deu aos municípios o poder de regular o transporte por aplicativo e exigiu do motorista seguro para o passageiro e inscrição no INSS, paga por ele mesmo. Para os entregadores, a única lei federal com proteção concreta valeu só enquanto durou a emergência da covid-19.</p>
+      <p>O projeto do governo, o PLP 12/2024, trata só de motoristas de carro, prevê remuneração mínima de R$ 32,10 por hora rodada e limite de 12 horas, mas não foi votado. Os entregadores ficaram de fora e dependem de outras propostas, discutidas numa comissão especial criada em 2025. No STF, o Tema 1.291, que vai decidir se há vínculo de emprego, começou a ser julgado em 2025 e segue sem tese.</p>
+      <p>Enquanto isso, cada plataforma define sozinha quanto paga, quem bloqueia e que seguro oferece. Outros países já agiram: a Espanha presume vínculo de emprego para entregadores desde 2021 (Ley Rider), e a União Europeia aprovou em 2024 uma diretiva que presume o vínculo e dá ao trabalhador o direito de saber como o algoritmo o avalia.</p>
+    </div>
+    <ol class="tl" aria-label="Linha do tempo da regulação">
+      <li><span class="y">2009</span><p>Lei 12.009 regulamenta a profissão de motoboy e mototaxista: idade, curso e equipamentos.</p></li>
+      <li><span class="y">2014</span><p>Lei 12.997 garante 30% de periculosidade a motociclistas, só com carteira assinada.</p></li>
+      <li><span class="y">2018</span><p>Lei 13.640 regula o transporte por aplicativo como serviço; o trabalho fica sem regra.</p></li>
+      <li><span class="y">2022</span><p>Lei 14.297 garante seguro, banheiro e água aos entregadores, só durante a pandemia. Perde efeito com o fim da emergência, no mesmo ano.</p></li>
+      <li><span class="y">2024</span><p>PLP 12/2024 propõe regras para motoristas de carro. Entregadores ficam de fora.</p></li>
+      <li class="gap"><span class="y">2026</span><p>Projeto parado, STF sem decisão e nenhuma proteção permanente em vigor.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band sec" id="opcoes" aria-labelledby="h-opcoes">
+  <div class="wrap">
+    <h2 id="h-opcoes">Falta de opções: o aplicativo é a porta que ficou aberta para muita gente</h2>
+    <div class="nums">
+      <div class="num"><b>1,7 milhão</b><span>pessoas trabalhavam por plataformas em 2024 (IBGE)</span></div>
+      <div class="num"><b>+25,4%</b><span>de crescimento entre 2022 e 2024</span></div>
+      <div class="num"><b>84,3%</b><span>trabalhavam na informalidade</span></div>
+      <div class="num"><b>44,8 h</b><span>de jornada semanal, contra 39,3 h de quem não usa plataforma</span></div>
+    </div>
+    <div class="grid2">
+      <div>
+        <p>O ministro toca no ponto central quando diz que esses jovens "não tiveram uma opção de mercado". Para quem não tem diploma, experiência formal ou contatos, o aplicativo oferece o que o emprego com carteira não oferece: entrada imediata, sem entrevista, com renda no mesmo dia. Uma moto financiada vira ferramenta de trabalho. Essa facilidade explica o crescimento acelerado, e também por que tantos aceitam jornadas longas e riscos altos.</p>
+        <p>Por isso a "autonomia" precisa ser lida com cuidado. Escolher entre o aplicativo e o desemprego é uma escolha sob necessidade, não uma preferência livre. Quando faltam alternativas, o trabalhador não tem como negociar preço, jornada ou segurança.</p>
+      </div>
+      <div>
+        <p>O argumento também tem o outro lado, que uma boa política precisa encarar: se a regulação tornar o trabalho por aplicativo caro demais, a porta pode se fechar justamente para quem não tem outra. Muitos trabalhadores valorizam a flexibilidade de horário e resistem a ser enquadrados na CLT, como mostraram os protestos contra o PLP 12/2024.</p>
+        <p>A saída não precisa ser escolher entre a CLT completa ou nada. Proteções mínimas, como seguro, local de descanso e pagamento pelo tempo de espera, custam pouco perto do que o país gasta com acidentes, e não fecham a porta. O que não se sustenta é manter milhões de pessoas sem nenhuma rede porque o mercado formal não as absorve.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="caminhos" aria-labelledby="h-caminhos">
+  <div class="wrap grid2">
+    <div>
+      <h2 id="h-caminhos">O que uma política mínima deveria cobrir</h2>
+      <p>Medidas que aparecem no debate e nos projetos em tramitação, aplicáveis a motoristas e entregadores, com ou sem vínculo de emprego:</p>
+    </div>
+    <ul class="plain">
+      <li><strong>Seguro permanente contra acidentes</strong>, pago pela plataforma, como a Lei 14.297 já exigiu de forma temporária.</li>
+      <li><strong>Banheiro, água e pontos de apoio</strong> garantidos de forma permanente, não só em emergência.</li>
+      <li><strong>Remuneração mínima por hora</strong> que inclua o tempo de espera, para reduzir o incentivo à pressa.</li>
+      <li><strong>Contribuição previdenciária das plataformas</strong>, para que acidente e velhice não recaiam só sobre o trabalhador.</li>
+      <li><strong>Transparência do algoritmo</strong>: regras claras de pagamento, avaliação e bloqueio, com direito de defesa.</li>
+      <li><strong>Contagem oficial de acidentes e mortes</strong> de quem trabalha por plataforma, sem a qual nenhuma política pode ser avaliada.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band verdict" aria-labelledby="h-balanco">
+  <div class="wrap">
+    <h2 id="h-balanco">Balanço</h2>
+    <p class="lead">A fala é forte no diagnóstico e no testemunho, e fraca nos dados. O número errado não desfaz o argumento, mas o enfraquece onde ele mais precisa de força. O que a fala deixa implícito merece ser dito com todas as letras: há uma década, o Brasil permite que milhões de pessoas trabalhem por aplicativo sem seguro, sem descanso garantido e sem regras para pagamento e bloqueio, porque o mercado formal não as absorve. Proteger essas pessoas sem fechar a porta que encontraram é a tarefa que o Congresso e o STF seguem adiando.</p>
+  </div>
+</section>
+
+<section class="band" id="transcricao" aria-labelledby="h-tr">
+  <div class="wrap">
+    <h2 id="h-tr">Transcrição do reel</h2>
+    <details class="tr">
+      <summary>Ver a transcrição completa (1 min 58 s)</summary>
+      <p class="note">Texto obtido do áudio com o Whisper e revisado só nos erros evidentes de reconhecimento, mantendo o tom oral.</p>
+      <p><time>00:00</time>Isso é uma espécie de gamificação. Se você correr mais, você vai ganhar mais. Só que, se você correr mais, o seu risco de morrer é muito maior.</p>
+      <p><time>00:10</time>E nós estamos assistindo há 10 anos, 10 anos, a uma absoluta inércia da sociedade, do Estado, e essas pessoas estão morrendo. São 13.477 motoboys mortos por ano.</p>
+      <p><time>00:24</time>Nós normalizamos de uma forma tão bruta a vida dessas pessoas que nós achamos normal alguém oferecer um valor a mais por ele chegar mais depressa. "A nossa pizza vai chegar quentinha." Vai chegar quentinha, mas ele pode sofrer um acidente muito grave, como tem sofrido.</p>
+      <p><time>00:44</time>E quem morre nessas circunstâncias são jovens entre 18 e 35 anos de idade. São jovens negros e pobres, que não tiveram uma opção de mercado para que pudessem começar a vida com um emprego digno e tiveram que se submeter a esse tipo [de trabalho] com uma suposta autonomia.</p>
+      <p><time>01:01</time>Fui convidado por eles para ir a um ponto de apoio. O ponto de apoio é onde eles se reúnem para descansar. Então, numa sexta-feira, eu peguei o carro, subi; ficava numa quadra lá na QI 23, no setor lá atrás do comércio. E o ponto de apoio de descanso deles era o seguinte: tinha uma árvore, eles pegaram uma porta velha, arrancaram a fechadura, lixaram aquela porta, pegaram os tijolos, fizeram uma mesa. Era onde eles faziam refeição.</p>
+      <p><time>01:35</time>E eu perguntei: "Mas e se chover?" "Não, se chover, a gente vai para debaixo da marquise." "Bom, e se fizer sol?" "A gente fica na árvore." "E como é que vocês fazem aqui com as necessidades fisiológicas?" "Não, a gente pede ao comércio, que nos auxilia." Aquilo me chocou profundamente, que nós estamos no século XXI. E devia ter uns 30 ou 40 motoboys.</p>
+    </details>
+  </div>
+</section>
+
+<section class="band sec" id="fontes" aria-labelledby="h-fontes">
+  <div class="wrap">
+    <h2 id="h-fontes">Fontes</h2>
+    <ol class="src">
+      <li><a href="https://www.portaldotransito.com.br/noticias/fiscalizacao-e-legislacao/estatisticas/a-cada-39-minutos-um-motociclista-morre-no-transito-brasileiro/">Portal do Trânsito: a cada 39 minutos, um motociclista morre no trânsito brasileiro (dados do SIM/DataSUS)</a></li>
+      <li><a href="https://www.portaldotransito.com.br/noticias/mobilidade-e-tecnologia/seguranca/mortes-de-motociclistas-disparam-o-que-esta-sendo-feito-para-proteger-quem-entrega-nas-ruas/">Portal do Trânsito: mortes de motociclistas disparam</a></li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/lei/l14297.htm">Lei 14.297/2022: proteção ao entregador durante a emergência da covid-19</a></li>
+      <li><a href="https://www.camara.leg.br/noticias/1041667-PROPOSTA-DO-EXECUTIVO-REGULAMENTA-O-TRABALHO-DE-MOTORISTA-DE-APLICATIVO">Câmara dos Deputados: proposta do Executivo regulamenta o trabalho de motorista de aplicativo (PLP 12/2024)</a></li>
+      <li><a href="https://www12.senado.leg.br/noticias/infomaterias/2025/05/sem-consenso-regulacao-de-motoristas-de-aplicativo-e-desafio-para-o-congresso">Agência Senado: sem consenso, regulação de motoristas de aplicativo é desafio para o Congresso</a></li>
+      <li><a href="https://www.mixvale.com.br/2026/11/11/motorista-de-aplicativo-tem-vinculo-de-emprego-stf-ainda-nao-decidiu/">Mix Vale: STF ainda não decidiu o Tema 1.291 (novembro de 2026)</a></li>
+      <li><a href="https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2012-agencia-de-noticias/noticias/44806-numero-de-trabalhadores-por-aplicativos-cresceu-25-4-entre-2022-e-2024.html">Agência IBGE: número de trabalhadores por aplicativos cresceu 25,4% entre 2022 e 2024</a></li>
+      <li><a href="https://www.gazetadopovo.com.br/economia/trabalhadores-por-aplicativo-crescem/">Gazeta do Povo: jornada dos trabalhadores por plataforma (PNAD 2024)</a></li>
+      <li><a href="https://www.cut.org.br/noticias/aumento-do-numero-de-acidentes-envolvendo-entregadores-o-resultado-da-precarizac-67d7">CUT: aumento de acidentes envolvendo entregadores</a></li>
+      <li><a href="https://www.onsv.org.br/source/files/originals/CENARIO_MORTALIDADE_MOTOCICLISTAS-801652.pdf">ONSV: cenário da mortalidade de motociclistas</a></li>
+    </ol>
+    <p class="note">O andamento do PLP 12/2024 e do Tema 1.291 vem de notícias e blogs jurídicos de 2026; confira nos sites da Câmara e do STF antes de citar.</p>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p>Análise crítica preparada em 3 de dezembro de 2026 a partir do reel de @law.letter e de fontes públicas.</p>
+  </div>
+</footer>
+</body>
+</html>
