@@ -12,6 +12,7 @@ Este site é mantido pela comunidade e **não é um canal oficial da UNIPAMPA**.
 | --- | --- | --- |
 | [Formalização de projetos com empresas e instituições](https://unipampa4all.github.io/nrfa/) | Administrativo | setembro de 2026 |
 | [Progressão e promoção na carreira docente](https://unipampa4all.github.io/cppd/) | Carreira docente | setembro de 2026 |
+| [O Google nas universidades federais](https://unipampa4all.github.io/materias/analise-critica/google-nas-federais/) | Análise crítica | dezembro de 2026 |
 
 ## Estrutura
 
@@ -20,6 +21,9 @@ Este site é mantido pela comunidade e **não é um canal oficial da UNIPAMPA**.
 ├── index.html              índice do site, lista as páginas
 ├── nrfa/index.html         guia de formalização com fundações de apoio
 ├── cppd/index.html         guia de progressão e promoção docente
+├── materias/
+│   └── analise-critica/
+│       └── google-nas-federais/index.html   análise da reportagem do Núcleo (página autônoma, CSS próprio)
 ├── 404.html                página de erro, servida pelo GitHub Pages
 ├── assets/
 │   ├── favicon.svg

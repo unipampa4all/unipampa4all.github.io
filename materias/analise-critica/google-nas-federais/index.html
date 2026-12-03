@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google nas federais</title>
+<meta name="description" content="Análise técnica da reportagem do Núcleo sobre a adoção do Google pelas universidades federais, com foco na capacidade técnica das instituições, paralelos internacionais e oito limitações da matéria.">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&amp;display=swap">
+<style>
+/* VOICE trabalho: relatório técnico para colegas, sóbrio e denso
+   IDEA um instrumento de medida: cada limitação é um ponteiro numa escala que vai de enfraquece a reforça a tese
+   PICTURE a escala com os oito ponteiros, logo no primeiro bloco; depois a cadeia do ciclo de dependência
+   COLOUR alumínio no cabeçalho, branco no corpo, tinta preta, laranja só nos ponteiros
+   TYPE Geist 500 para títulos, Geist 400 para texto
+   LAYOUT título e conclusão no alto, números em linha, escala em largura total; no celular tudo empilha */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #141517);
+  --ink: light-dark(#111214, #ecedef);
+  --soft: light-dark(#4a4d55, #b4b7bf);
+  --alu: light-dark(#e9eaec, #1d1f22);
+  --rule: light-dark(#cfd2d7, #34373c);
+  --pointer: #ff4f00;
+  --tint: light-dark(#fff3ec, #2a1b13);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 72px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.6 Geist, "Helvetica Neue", Arial, sans-serif; overflow-x: clip; }
+.band { padding: clamp(28px, 4vw, 64px) max(5vw, 16px); }
+.wrap { max-width: 1240px; margin: 0 auto; }
+.text { max-width: 72ch; }
+.top { background: var(--alu); }
+h1, h2, h3 { font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; text-wrap: balance; }
+h1 { font-size: clamp(32px, 4.6vw, 50px); margin: 0 0 18px; max-width: 22ch; }
+h2 { font-size: clamp(24px, 3vw, 34px); margin: 0 0 16px; }
+h3 { font-size: 19px; margin: 28px 0 8px; }
+p, li { margin: 0 0 12px; }
+a { color: inherit; text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--pointer); outline-offset: 2px; }
+.lead { font-size: 19px; max-width: 70ch; }
+.meta { color: var(--soft); font-size: 15px; }
+.crumb { background: var(--bg); border-bottom: 1px solid var(--rule); padding: 0 max(5vw, 16px); font-size: 15px; }
+.crumb ol { display: flex; flex-wrap: wrap; gap: 4px 10px; list-style: none; margin: 0 auto; padding: 0; max-width: 1240px; }
+.crumb li { margin: 0; padding: 10px 0; color: var(--soft); }
+.crumb li + li::before { content: "/"; margin-right: 10px; }
+.crumb a { color: var(--ink); font-weight: 500; }
+.source { margin: 0 0 18px; padding-left: 12px; border-left: 3px solid var(--pointer); font-size: 16px; max-width: 70ch; }
+.source a { font-weight: 500; }
+.figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(11em, 1fr)); gap: 0; margin: 28px 0 0; border-top: 1px solid var(--rule); }
+.figs div { padding: 14px 16px 6px 0; border-bottom: 1px solid var(--rule); }
+.figs b { display: block; font-size: clamp(26px, 3vw, 34px); font-weight: 500; white-space: nowrap; letter-spacing: -0.02em; }
+.figs span { color: var(--soft); font-size: 15px; }
+.map { margin-top: 36px; }
+.map-intro { max-width: 72ch; }
+.axis { display: flex; justify-content: space-between; gap: 12px; margin: 18px 0 4px; font-size: 15px; font-weight: 500; }
+.axis span:nth-child(2) { color: var(--soft); font-weight: 400; }
+.fig { position: relative; min-height: 440px; }
+.fig > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+svg text { font: 500 14px Geist, "Helvetica Neue", Arial, sans-serif; fill: var(--ink); paint-order: stroke; stroke: var(--alu); stroke-width: 4px; stroke-linejoin: round; }
+.qn { fill: color-mix(in srgb, var(--ink) 6%, transparent); }
+.qp { fill: color-mix(in srgb, var(--pointer) 12%, transparent); }
+.mid { stroke: var(--soft); stroke-dasharray: 4 5; }
+.guide { stroke: var(--rule); }
+.wlab { fill: var(--soft); font-weight: 400; }
+.link { stroke: var(--soft); stroke-dasharray: 2 4; }
+.root { fill: var(--ink); }
+svg .roottxt { fill: var(--alu); stroke: none; text-anchor: middle; dominant-baseline: central; }
+.b-pos { fill: var(--pointer); }
+.b-neg { fill: var(--ink); }
+.b-neu { fill: var(--soft); }
+svg .let { stroke: none; text-anchor: middle; dominant-baseline: central; font-weight: 700; font-size: 15px; fill: var(--alu); }
+svg .let-pos { fill: #111214; }
+.legend { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(16em, 1fr)); gap: 0 32px; }
+.legend li { display: flex; gap: 10px; align-items: baseline; margin: 0; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+.legend a { font-weight: 500; }
+.legend small { display: block; color: var(--soft); font-size: 14px; }
+.sw { flex: none; width: 12px; height: 12px; border-radius: 50%; translate: 0 1px; }
+.sw-pos { background: var(--pointer); }
+.sw-neg { background: var(--ink); }
+.sw-neu { background: var(--soft); }
+.reading { display: grid; grid-template-columns: repeat(auto-fit, minmax(15em, 1fr)); gap: 12px 32px; margin: 20px 0 0; }
+.reading p { margin: 0; padding-top: 10px; border-top: 3px solid var(--rule); }
+.reading .r-pos { border-top-color: var(--pointer); }
+.reading .r-neg { border-top-color: var(--ink); }
+.toc { position: static; background: var(--bg); border-bottom: 1px solid var(--rule); padding: 10px max(5vw, 16px); }
+.toc ul { display: flex; flex-wrap: wrap; gap: 4px 18px; list-style: none; margin: 0 auto; padding: 0; max-width: 1240px; font-size: 15px; }
+.toc li { margin: 0; }
+.toc a { display: inline-block; padding: 10px 0; }
+section + section { border-top: 1px solid var(--rule); }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px 48px; }
+.cycle { list-style: none; padding: 0; margin: 24px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(12em, 1fr)); gap: 12px; counter-reset: c; }
+.cycle li { position: relative; margin: 0; padding: 14px 16px 12px; border-top: 4px solid var(--pointer); background: var(--alu); counter-increment: c; }
+.cycle li::before { content: counter(c); display: block; font-weight: 700; font-size: 22px; color: var(--soft); }
+.cycle b { display: block; margin-bottom: 4px; }
+.verdict { margin: 24px 0 0; padding: 12px 16px; background: var(--tint); border-left: 4px solid var(--pointer); }
+.note { color: var(--soft); font-size: 15px; }
+.scroll { overflow-x: auto; margin: 16px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 16px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--rule); }
+thead th { font-weight: 500; color: var(--soft); border-bottom: 2px solid var(--ink); }
+td.n, th.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.wide { min-width: 640px; }
+.calc { font-variant-numeric: tabular-nums; }
+footer { background: var(--alu); }
+footer li { font-size: 15px; overflow-wrap: anywhere; }
+@media (min-width: 900px) {
+  .toc { position: sticky; top: 0; z-index: 2; }
+  .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .fig { min-height: 380px; }
+  .axis { font-size: 14px; }
+  table { font-size: 14px; }
+}
+@media print {
+  .toc { display: none; }
+}
+</style>
+</head>
+<body>
+<nav class="crumb" aria-label="Navegação do site">
+<ol>
+<li><a href="../../../index.html">UNIPAMPA 4 ALL</a></li>
+<li>Matérias</li>
+<li>Análise crítica</li>
+<li aria-current="page">Google nas federais</li>
+</ol>
+</nav>
+<header class="band top">
+<div class="wrap">
+<p class="meta">Análise técnica de reportagem · Núcleo Jornalismo, 2 de dezembro de 2026</p>
+<h1>O Google entrou onde faltava capacidade técnica, e a matéria não mede essa falta</h1>
+<p class="source">Matéria original: <a href="https://nucleo.jor.br/especiais/2026/12/02/como-o-google-entrou-de-graca-nas-universidades-publicas-brasileiras-e-elas-passaram-a-pagar-milhoes-por-seus-servicos/" target="_blank" rel="noopener">"Como o Google entrou de graça nas universidades públicas brasileiras e elas passaram a pagar milhões por seus serviços"</a>, de Jeniffer Mendonça, Núcleo Jornalismo, 2 de dezembro de 2026.</p>
+<p class="lead">A reportagem de Jeniffer Mendonça documenta bem como as federais adotaram o Google sem contrato, perderam o armazenamento ilimitado e passaram a pagar. O que ela não explica é por que essa foi a escolha racional para quase todas: as universidades não tinham equipes suficientes, nem formação técnica especializada, para operar e-mail e armazenamento em escala, e continuam sem ela para comprar, fiscalizar e sair desses serviços. Das oito limitações analisadas abaixo, três reforçariam a tese da matéria, três a matizam e duas a enfraquecem.</p>
+<div class="figs">
+<div><b>R$ 35,8 mi</b><span>em contratos de 25 federais, em seis anos</span></div>
+<div><b>65 de 69</b><span>federais usam o Google, pagando ou não</span></div>
+<div><b>R$ 13,33</b><span>por licença ao ano, contrato da UFJF de 2024</span></div>
+<div><b>700 → 100 TB</b><span>uso da UFJF diante do novo teto compartilhado</span></div>
+</div>
+<section class="map" aria-labelledby="mapa-t">
+<h2 id="mapa-t">Mapa de impacto: as lacunas mais pesadas estão nas pontas, e todas nascem da mesma raiz</h2>
+<p class="map-intro">Cada círculo é uma limitação da matéria. Na horizontal, o efeito que ela teria sobre a tese se fosse preenchida; na vertical e no tamanho, o peso. Os marcadores na barra de baixo mostram que as oito se ligam à mesma raiz: o déficit de capacidade técnica das universidades.</p>
+<div class="axis" aria-hidden="true"><span>← Enfraquece a tese</span><span>Neutra</span><span>Reforçaria a tese →</span></div>
+<div class="fig"><svg id="mapa" role="img" aria-label="Mapa de impacto: a e b à esquerda, enfraquecem a tese; c, e e g no centro; d, f e h à direita, reforçariam a tese; a, c e h têm peso alto; todas ligadas ao déficit de capacidade técnica."></svg></div>
+<div class="reading">
+<p class="r-neg"><b>Lado esquerdo (a, b).</b> Lacunas que enfraquecem a matéria: falta mostrar que a alternativa ao Google cabe no orçamento e na capacidade técnica disponível.</p>
+<p><b>Centro (c, e, g).</b> Ajustes de precisão: edição contratada, responsabilidade da UFJF e grau real de dependência. Resolvem-se com pedidos de LAI.</p>
+<p class="r-pos"><b>Lado direito (d, f, h).</b> Lacunas que, preenchidas, fortaleceriam a tese: a Microsoft fez o mesmo, a LGPD dá base jurídica e o custo de saída é o mecanismo da dependência.</p>
+</div>
+<ul class="legend">
+<li><span class="sw sw-neg"></span><span><a href="#lim-a">a) Faltou custo total</a><small>Peso alto · enfraquece</small></span></li>
+<li><span class="sw sw-neg"></span><span><a href="#lim-b">b) Os 86 data centers</a><small>Peso médio · enfraquece um pouco</small></span></li>
+<li><span class="sw sw-neu"></span><span><a href="#lim-c">c) O desconto de 80%</a><small>Peso alto · neutra</small></span></li>
+<li><span class="sw sw-pos"></span><span><a href="#lim-d">d) A Microsoft fez igual</a><small>Peso médio · reforçaria</small></span></li>
+<li><span class="sw sw-neu"></span><span><a href="#lim-e">e) Gestão da UFJF</a><small>Peso médio · matiza</small></span></li>
+<li><span class="sw sw-pos"></span><span><a href="#lim-f">f) LGPD superficial</a><small>Peso médio-alto · reforçaria</small></span></li>
+<li><span class="sw sw-neu"></span><span><a href="#lim-g">g) Usar não é depender</a><small>Peso médio · matiza</small></span></li>
+<li><span class="sw sw-pos"></span><span><a href="#lim-h">h) O custo de sair</a><small>Peso alto · reforçaria</small></span></li>
+</ul>
+<p class="note">e e g têm o mesmo peso; estão em alturas levemente diferentes só para não se sobreporem.</p>
+</section>
+</div>
+</header>
+
+<nav class="toc" aria-label="Seções">
+<ul>
+<li><a href="#materia">A matéria</a></li>
+<li><a href="#capacidade">Capacidade técnica</a></li>
+<li><a href="#lim-a">a</a></li>
+<li><a href="#lim-b">b</a></li>
+<li><a href="#lim-c">c</a></li>
+<li><a href="#lim-d">d</a></li>
+<li><a href="#lim-e">e</a></li>
+<li><a href="#lim-f">f</a></li>
+<li><a href="#lim-g">g</a></li>
+<li><a href="#lim-h">h</a></li>
+<li><a href="#paralelos">Paralelos</a></li>
+<li><a href="#recomendacoes">Recomendações</a></li>
+<li><a href="#fontes">Fontes</a></li>
+</ul>
+</nav>
+
+<main>
+<section id="materia" class="band">
+<div class="wrap">
+<h2>A matéria descreve um ciclo de adoção gratuita, dependência e cobrança</h2>
+<div class="cols">
+<div>
+<p>A tese da reportagem é que o Google entrou nas federais por acordos informais, sem contrato, baseados apenas nos termos de uso, com armazenamento "ilimitado e gratuito". Quando os dados se acumularam, a empresa impôs em fevereiro de 2021 um teto de 100 TB compartilhados por instituição, válido a partir de julho de 2022. As universidades passaram a pagar, a maioria por meio da RNP e por dispensa de licitação.</p>
+<p>O caso condutor é a UFJF: cerca de 14 mil contas abertas desde 2007, perto de 700 TB em uso, uma ação no Procon com multa de R$ 964,1 mil (depois anulada pelo TJMG), o encerramento das contas em 27 de novembro de 2024, três dias antes do prazo combinado, e cerca de 25 ações no TRF-6 envolvendo 91 pessoas.</p>
+</div>
+<div>
+<p>A apuração é documental e sólida: LAI, Diário Oficial, processos no SEI e no SIPAC, Portal Nacional de Compras Públicas, autos judiciais, decisão do Procon e o acórdão 1944/2026 do TCU. Os números conferem entre si: 65 de 69 dá 94,2%; 700 TB são sete vezes o teto; 100 TB divididos por 14 mil contas dão 7,1 GB por pessoa.</p>
+<p>Os dois achados mais fortes são a regra de soberania do Decreto 8.135/2013, nunca aplicada às universidades e revogada em 2018, e a opacidade da RNP, que recebe cerca de R$ 1,3 bilhão pelo contrato de gestão 2021-2030 e negou acesso ao contrato com o Google alegando "natureza privada".</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="capacidade" class="band">
+<div class="wrap">
+<h2>O fator ausente: as universidades não tinham, e não têm, capacidade técnica para operar esses serviços</h2>
+<div class="text">
+<p>A reportagem trata a adoção do Google como resultado da sedução de uma oferta gratuita e da omissão dos gestores. Falta a variável que explica a decisão: a insuficiência técnica das próprias universidades. Ela tem duas faces.</p>
+<h3>Insuficiência de estrutura</h3>
+<p>Operar e-mail e armazenamento para dezenas de milhares de pessoas exige servidores redundantes, backup fora do local, antispam, boa entrega de mensagens (SPF, DKIM, DMARC e reputação de IP), monitoramento contínuo e resposta a incidentes. A maioria das federais nunca teve infraestrutura nem orçamento estável para isso. O estudo do Comitê de Governança Digital da UFJF, de 2019, concluiu que um data center próprio era inviável pelos custos de equipamento e pela redução da equipe de TI.</p>
+<h3>Insuficiência de pessoas e de formação</h3>
+<p>O próprio TCU confirma o diagnóstico. No acórdão 258/2026, que acompanhou as 69 universidades federais, o tribunal concluiu que persiste um déficit estrutural de pessoal de TI e que o quadro é "insuficiente, heterogêneo e pouco valorizado na quase totalidade das universidades", com dificuldade de atrair e reter profissionais e alta rotatividade. Sugeriu criar cargos específicos e fixar um número mínimo de analistas e técnicos por instituição. No acórdão 1944/2026, sobre 110 instituições federais de ensino, apontou fragmentação de infraestrutura e de contratações, governança formal pouco efetiva, cerca de um terço dos servidores de TI concentrado em suporte operacional e falta de registros confiáveis.</p>
+<p>Isso não é um juízo sobre pessoas individualmente. É o resultado de uma carreira com salário muito abaixo do mercado, concursos escassos, pouca formação continuada em operação de nuvem, segurança e gestão de contratos, e equipes consumidas pelo atendimento do dia a dia. Onde existe competência alta, como no C3SL da UFPR, ela costuma estar num grupo de pesquisa, não na unidade administrativa de TI.</p>
+<h3>O ciclo que a matéria descreve, com a peça que falta</h3>
+</div>
+<ol class="cycle" aria-label="Ciclo de dependência">
+<li><b>Déficit</b>Pouca gente, formação especializada escassa, orçamento instável.</li>
+<li><b>Adoção gratuita</b>Aceitar a oferta do Google é a decisão racional: resolve um problema que a equipe não conseguia resolver.</li>
+<li><b>Atrofia</b>As competências de operar e-mail e armazenamento deixam de ser exercitadas e se perdem.</li>
+<li><b>Dependência</b>Volume em TB, identidade digital, hábitos e integrações se acumulam no fornecedor.</li>
+<li><b>Compra sem domínio</b>Contratação por dispensa, via intermediário, sem capacidade de dimensionar, fiscalizar ou planejar a saída. O déficit se aprofunda.</li>
+</ol>
+<div class="text">
+<p>A consequência mais importante: a falta de capacidade não explica só a entrada do Google. Ela explica também por que não houve contrato, cotas, política para egressos, relatório de impacto nem plano de saída. Terceirizar a operação não dispensa competência técnica; desloca a necessidade dela para a compra, a fiscalização e a saída. Cada uma das oito limitações abaixo tem essa dimensão.</p>
+<p class="note">As citações dos acórdãos 258/2026 e 1944/2026 vêm da cobertura de imprensa e do portal do TCU. As datas variam entre as notícias; confira o número e a data no portal do tribunal antes de citar.</p>
+</div>
+</div>
+</section>
+
+<section id="lim-a" class="band">
+<div class="wrap">
+<h2>a) A matéria mostra quanto se paga, mas não quanto custaria a alternativa</h2>
+<div class="cols">
+<div>
+<h3>O problema</h3>
+<p>"Milhões" impressiona, mas sem comparação o leitor não sabe se é caro. Um custo de R$ 35,8 milhões em seis anos, dividido por 25 universidades, dá cerca de R$ 240 mil por universidade ao ano. Na UFJF, o contrato de 2024 (R$ 1,1 milhão por três anos) dá cerca de R$ 367 mil ao ano para 27,5 mil licenças. É pouco diante do custo de operar o serviço em casa.</p>
+<h3>Capacidade técnica</h3>
+<p>Esse é o ponto em que a insuficiência técnica pesa mais. Uma universidade sozinha precisaria contratar ou formar uma equipe dedicada que hoje não existe, num quadro que o TCU já considera insuficiente. O C3SL funciona porque é um grupo de pesquisa com docentes e estudantes que operam a infraestrutura como parte da formação; esse modelo não se transfere para uma universidade sem esse grupo.</p>
+<h3>A alternativa que a matéria não discute</h3>
+<p>A comparação certa não é Google contra cada universidade sozinha, e sim Google contra um serviço federal compartilhado, operado em escala por uma equipe nacional. A RNP já tem rede, contrato de gestão e relação com as 69 federais. Em vez de revender licenças, poderia operar uma plataforma de e-mail e armazenamento em software livre para todas, diluindo o custo de pessoal.</p>
+</div>
+<div>
+<h3>Ordem de grandeza (estimativas ilustrativas)</h3>
+<div class="scroll">
+<table>
+<thead><tr><th scope="col">Item por ano</th><th scope="col" class="n">Google via RNP (UFJF)</th><th scope="col" class="n">Solução própria isolada</th><th scope="col" class="n">Serviço federal compartilhado</th></tr></thead>
+<tbody>
+<tr><td>Equipe</td><td class="n">incluída</td><td class="n">≈ R$ 800 mil</td><td class="n">≈ R$ 72 mil</td></tr>
+<tr><td>Equipamentos</td><td class="n">incluídos</td><td class="n">R$ 200 a 400 mil</td><td class="n">rateados</td></tr>
+<tr><td>Total aproximado</td><td class="n">R$ 367 mil</td><td class="n">R$ 1 a 1,2 milhão</td><td class="n">a calcular</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">Premissas: solução isolada com 4 analistas a cerca de R$ 200 mil ao ano cada (salário e encargos), 10 GB por usuário (275 TB úteis, 600 a 900 TB brutos com redundância e backup) e troca de equipamentos a cada 5 anos. Serviço compartilhado com cerca de 25 pessoas a R$ 200 mil, ou R$ 5 milhões ao ano, divididos pelas 69 federais. Não incluem energia, rede, antispam nem licenças de suporte. São ordens de grandeza para orientar a conta, não orçamento.</p>
+<h3>O que faltou</h3>
+<p>Pedir por LAI o estudo de 2019 da UFJF com os números, o orçamento do C3SL e o custo da RNP para operar seus serviços atuais. Uma tabela de três colunas, como a acima, mas com dados reais, responderia ao contra-argumento mais óbvio dos gestores: "ficou mais barato".</p>
+</div>
+</div>
+<p class="verdict"><b>Peso alto. Enfraquece a tese</b> enquanto não for respondida: a matéria critica a dependência, mas não mostra que a alternativa cabe no orçamento e na capacidade técnica disponível.</p>
+</div>
+</section>
+
+<section id="lim-b" class="band">
+<div class="wrap">
+<h2>b) A conversão em "86 data centers" acerta o prédio, mas esquece o que vai dentro e quem opera</h2>
+<div class="cols">
+<div>
+<h3>O problema</h3>
+<p>A matéria cita um estudo da USP e da UnB: mais de R$ 23 bilhões em contratos com Big Techs no setor público entre 2014 e 2025, o equivalente a 86 data centers Tier 3 de 5 MW. A conta do prédio está certa: R$ 23 bilhões divididos por 86 dão cerca de R$ 267 milhões por unidade, ou R$ 53 milhões por MW, dentro da faixa de mercado para construir energia, refrigeração e redundância.</p>
+<h3>O que fica de fora</h3>
+<ul>
+<li>Servidores e armazenamento, em geral a maior parte do investimento, trocados a cada 4 ou 5 anos.</li>
+<li>Energia: 5 MW de carga de TI com PUE 1,5 consomem cerca de 65,7 GWh por ano; a R$ 0,60 por kWh, são perto de R$ 39 milhões ao ano por unidade, ou R$ 3,4 bilhões ao ano para as 86.</li>
+<li>Licenças, conectividade, segurança e pessoal.</li>
+<li>Os R$ 23 bilhões misturam licenças do Office, nuvem de infraestrutura e nuvem de governo; muito disso não seria substituído por um data center.</li>
+</ul>
+</div>
+<div>
+<h3>Capacidade técnica</h3>
+<p>Mesmo com dinheiro, 86 data centers precisariam de centenas de profissionais especializados em operação, redes, segurança e energia, exatamente o perfil que o setor público não consegue atrair nem reter. E o TCU, no acórdão 1944/2026, apontou que um dos problemas centrais da TI das federais já é a fragmentação de infraestrutura e de contratações. Mais data centers dispersos agravariam o problema que o tribunal identificou.</p>
+<h3>Paralelo</h3>
+<p>Schleswig-Holstein, na Alemanha, não construiu dezenas de data centers para sair da Microsoft. Fez um projeto estadual único, com seis frentes, e concentrou a operação: migrou mais de 40 mil caixas de e-mail para Open-Xchange e Thunderbird até outubro de 2025 e usa Nextcloud para colaboração. A soberania veio da escala e da coordenação, não da multiplicação de prédios.</p>
+<h3>O que faltou</h3>
+<p>Apresentar a cifra como ordem de grandeza da escala de gastos, e comparar custo anual com custo anual, incluindo operação e pessoal.</p>
+</div>
+</div>
+<p class="verdict"><b>Peso médio. Enfraquece um pouco a tese.</b> A cifra está correta e mostra a escala; a conversão em data centers sugere uma alternativa mais barata e mais simples do que ela é.</p>
+</div>
+</section>
+
+<section id="lim-c" class="band">
+<div class="wrap">
+<h2>c) O desconto de "até 80%" da RNP só aparece se a referência for o plano errado</h2>
+<div class="cols">
+<div>
+<h3>O problema</h3>
+<p>O diretor da RNP afirma que os valores caíram "em até 80%" em relação ao mercado. A matéria registra a frase sem testá-la e não informa qual edição do Google foi contratada, dado que muda o preço e o armazenamento.</p>
+<h3>Preço pago pela UFJF</h3>
+<p class="calc">2021: R$ 292 mil ÷ 20 mil licenças = R$ 14,60 por licença ao ano.<br>2024: R$ 1,1 milhão ÷ 3 anos ÷ 27,5 mil licenças = R$ 13,33 por licença ao ano, ou cerca de US$ 2,20 a 2,70 com o dólar entre R$ 5 e R$ 6.</p>
+<div class="scroll">
+<table>
+<thead><tr><th scope="col">Referência</th><th scope="col" class="n">Tabela anual</th><th scope="col" class="n">Desconto aparente</th></tr></thead>
+<tbody>
+<tr><td>Education Standard</td><td class="n">US$ 3</td><td class="n">~11% a 26%</td></tr>
+<tr><td>Education Plus</td><td class="n">US$ 5 a 6</td><td class="n">~47% a 63%</td></tr>
+<tr><td>Workspace Business (empresas)</td><td class="n">~US$ 150 ou mais</td><td class="n">acima de 95%</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">Preços de tabela globais do Google para educação; há 1 licença de servidor sem custo a cada 4 de aluno, e o preço local tem desconto por país. Para chegar a 80%, a comparação precisa ser com planos empresariais, que não são o produto vendido.</p>
+</div>
+<div>
+<h3>O que a edição muda no armazenamento</h3>
+<p>O Education Standard não acrescenta espaço: a universidade continua com os 100 TB compartilhados. O Education Plus acrescenta 20 GB por licença. Com 27,5 mil licenças, 550 TB mais 100 TB dão 650 TB, quase os 700 TB que a UFJF usava. Em 2021, 20 mil licenças dariam 500 TB, ainda abaixo do necessário. Ou o número de licenças foi calculado para recuperar o espaço (Plus), ou a UFJF pagou por um plano que não devolve o armazenamento (Standard). As duas hipóteses rendem notícia.</p>
+<h3>Capacidade técnica</h3>
+<p>Comprar bem exige dimensionar usuários ativos, escolher a edição, separar licenças de aluno e de servidor e prever crescimento do armazenamento. Onze universidades contrataram a RNP por dispensa no mesmo mês, dezembro de 2021, o que sugere decisão conduzida pelo intermediário, não por estudos técnicos locais. Sem equipe capaz de fazer essa conta, a universidade aceita a quantidade e o plano que lhe oferecem.</p>
+<h3>Paralelo</h3>
+<p>Nos Países Baixos, a SURF, equivalente holandesa da RNP, e a SIVON encomendaram em 2021 uma avaliação de impacto (DPIA) do Google Workspace for Education, publicaram os riscos altos encontrados e negociaram com o Google uma emenda contratual. Em 2023, uma verificação independente concluiu que os riscos haviam sido mitigados. O intermediário usou o poder de compra coletivo para impor condições e publicou o resultado, o oposto do sigilo da RNP.</p>
+<h3>O que faltou</h3>
+<p>Pedir por LAI à própria UFJF, e não à RNP, o termo de referência do contrato, que precisa indicar edição e quantidade.</p>
+</div>
+</div>
+<p class="verdict"><b>Peso alto. Neutra para a tese,</b> mas é o ponto em que um único documento faria a reportagem avançar mais.</p>
+</div>
+</section>
+
+<section id="lim-d" class="band">
+<div class="wrap">
+<h2>d) A Microsoft fez exatamente o mesmo, e isso mostra que o padrão é do setor</h2>
+<div class="cols">
+<div>
+<h3>O problema</h3>
+<p>A matéria apresenta a Microsoft apenas como fornecedora alternativa, no contrato de R$ 608,2 mil da UFPR. Mas a Microsoft seguiu o mesmo roteiro do Google: desde agosto de 2024 cada instituição de ensino tem 100 TB compartilhados entre OneDrive, SharePoint e Exchange; a licença gratuita A1 passou a ter teto de 100 GB por usuário e não acrescenta espaço ao conjunto.</p>
+<p class="calc">Capacidade total = 100 TB + (usuários A3 × 50 GB) + (usuários A5 × 100 GB) + armazenamento comprado.</p>
+<p>É a mesma lógica: um teto gratuito igual para todos, de 100 TB, e espaço adicional atrelado a licenças pagas.</p>
+</div>
+<div>
+<h3>Capacidade técnica</h3>
+<p>Para uma universidade com pouca equipe, trocar o Google pela Microsoft é trocar uma dependência por outra, com o custo de uma migração no meio. A Universidade do Colorado, por exemplo, moveu para o OneDrive os arquivos que não eram documentos do Google. Fazer várias migrações seguidas exige exatamente a competência que falta.</p>
+<h3>Paralelo</h3>
+<p>Na França, o Ministério da Educação pediu desde outubro de 2021 que não se implantassem as ofertas gratuitas do Microsoft 365 e do Google Workspace, consideradas incompatíveis com o RGPD e com a doutrina "cloud au centre". A resposta oficial saiu no Journal officiel de 15 de novembro de 2022, e uma circular de fevereiro de 2025 pediu o fim desse uso. A França tratou as duas empresas como um mesmo problema.</p>
+<h3>O que faltou</h3>
+<p>Um parágrafo mostrando que o teto de 100 TB é o padrão das duas maiores fornecedoras, com o calendário de cada uma.</p>
+</div>
+</div>
+<p class="verdict"><b>Peso médio. Reforçaria a tese:</b> o argumento deixa de ser sobre uma empresa e passa a ser sobre um modelo de negócio do setor.</p>
+</div>
+</section>
+
+<section id="lim-e" class="band">
+<div class="wrap">
+<h2>e) A responsabilidade da UFJF aparece pouco, e ela também é efeito da falta de capacidade</h2>
+<div class="cols">
+<div>
+<h3>O problema</h3>
+<p>A reportagem se concentra na conduta do Google. Mas a gestão da universidade também falhou:</p>
+<ul>
+<li>17 anos sem contrato: o serviço foi adotado por faculdades, sem decisão formal da reitoria, como observou o MPF. Um órgão público aceitou termos de uso padrão, que podem mudar a qualquer momento.</li>
+<li>Nenhuma cota por usuário, até cinco contas reunirem cerca de 90% do volume, segundo o Google.</li>
+<li>Nenhuma política para egressos: ex-alunos mantinham a vida digital num domínio ao qual já não pertenciam.</li>
+<li>Comunicação ruim do encerramento, que levou a cerca de 25 ações no TRF-6.</li>
+</ul>
+<p>Atenuante: as ferramentas de cota de armazenamento para administradores do Workspace for Education só chegaram por volta de 2021 e 2022. Antes disso, o controle dependia de política interna.</p>
+</div>
+<div>
+<h3>Capacidade técnica</h3>
+<p>Cada uma dessas falhas é típica de governança de TI imatura. O TCU registrou, no acórdão 258/2026, que muitas universidades criaram comitês de governança digital, mas, no acórdão 1944/2026, que a governança formal é pouco efetiva. Ter comitê não é ter equipe para executar o que ele decide.</p>
+<h3>Paralelo</h3>
+<p>Universidades americanas receberam o mesmo aviso em 2021 e montaram projetos longos e com equipe dedicada. Em Michigan, o projeto durou mais de 15 meses e terminou em abril de 2024. Em Cornell, a iniciativa começou em 2021, os egressos receberam prazos escalonados a partir de setembro de 2024 e o contrato anterior terminou em dezembro de 2025. A UFJF teve 30 dias de notificação e um encerramento antecipado.</p>
+<h3>O que faltou</h3>
+<p>Ouvir gestores de TI de outras federais sobre o que fizeram nos 18 meses de transição e comparar quem migrou sem conflito com quem acabou na Justiça.</p>
+</div>
+</div>
+<p class="verdict"><b>Peso médio. Matiza a tese:</b> não absolve o Google, mas reparte a responsabilidade e mostra que a imaturidade de gestão tem a mesma raiz da dependência.</p>
+</div>
+</section>
+
+<section id="lim-f" class="band">
+<div class="wrap">
+<h2>f) A LGPD aparece como opinião de especialistas, quando poderia ser verificada documento a documento</h2>
+<div class="cols">
+<div>
+<h3>O problema</h3>
+<p>O Google afirma que cada universidade "é controladora dos seus dados". A matéria registra isso sem tirar as consequências:</p>
+<ul>
+<li>Transferência internacional (art. 33 da LGPD): dados de estudantes saem do país. A Resolução CD/ANPD 19/2024 regula as cláusulas-padrão contratuais para essa transferência. Sem contrato, como na UFJF até 2021, dificilmente havia base adequada.</li>
+<li>Deveres do controlador: relatório de impacto (RIPD), registro das operações e encarregado. Um pedido de LAI diria se esses documentos existem.</li>
+<li>A nota do Google diz que os dados não são usados para treinar "modelos públicos de IA". O adjetivo deixa aberta a dúvida sobre modelos não públicos e recursos do próprio Workspace, como o Gemini for Education. Faltou pedir esse esclarecimento.</li>
+</ul>
+</div>
+<div>
+<h3>Capacidade técnica</h3>
+<p>Fazer um RIPD de um serviço de nuvem exige quem entenda ao mesmo tempo o direito e a arquitetura: fluxos de dados, registros de acesso, localização, subprocessadores. Poucas universidades têm esse perfil. A falta de capacidade técnica aqui vira também falta de capacidade jurídica.</p>
+<h3>Paralelo</h3>
+<p>O caso holandês é o modelo: a DPIA encomendada pela SURF e pela SIVON identificou riscos altos em 2021, a autoridade de proteção de dados dos Países Baixos recomendou cautela, e o Google aceitou mudanças contratuais verificadas em 2023. Uma avaliação coletiva, feita uma vez por especialistas, resolve o problema de capacidade de dezenas de instituições.</p>
+<h3>O que faltou</h3>
+<p>Perguntar a cada universidade se tem RIPD e a base legal da transferência, e perguntar à RNP se fez uma avaliação coletiva como a da SURF.</p>
+</div>
+</div>
+<p class="verdict"><b>Peso médio-alto. Reforçaria a tese:</b> daria base jurídica ao argumento de soberania, que hoje depende de entrevistas.</p>
+</div>
+</section>
+
+<section id="lim-g" class="band">
+<div class="wrap">
+<h2>g) Os 94% somam quem usa só o e-mail e quem depende do Google para quase tudo</h2>
+<div class="cols">
+<div>
+<h3>O problema</h3>
+<p>O número de 65 em 69 federais é verdadeiro, mas junta realidades muito diferentes: universidades com o e-mail gratuito e pouco mais, e universidades com centenas de TB no Drive e o ensino no Classroom. "Usar" e "depender" são coisas distintas.</p>
+<h3>O ponto técnico ausente: identidade</h3>
+<p>Quando a conta Google serve de login para outros sistemas (entrada única nos sistemas acadêmicos, acesso a serviços federados, integrações), a dependência fica muito mais funda. Sair do Google passa a exigir trocar a infraestrutura de autenticação, não apenas o e-mail.</p>
+</div>
+<div>
+<h3>Um índice de dependência possível</h3>
+<ol>
+<li>Serviços usados: e-mail, Drive, Classroom, Meet.</li>
+<li>Volume armazenado, em TB.</li>
+<li>Uso do Google como provedor de identidade.</li>
+<li>Existência de contrato formal.</li>
+<li>Existência de plano de saída documentado.</li>
+</ol>
+<h3>Capacidade técnica</h3>
+<p>O TCU registrou, no acórdão 1944/2026, falta de registros confiáveis na TI das federais. É provável que parte das universidades não saiba responder com precisão quanto armazena, quantas contas ativas tem e que sistemas dependem do login do Google. Não dá para gerir uma dependência que não se mede.</p>
+<h3>O que faltou</h3>
+<p>Os itens 2, 4 e 5 do índice podem ser pedidos por LAI às 65 universidades.</p>
+</div>
+</div>
+<p class="verdict"><b>Peso médio. Matiza a tese:</b> o número é correto, mas mais impactante do que informativo.</p>
+</div>
+</section>
+
+<section id="lim-h" class="band">
+<div class="wrap">
+<h2>h) O custo de sair é o mecanismo que torna a dependência real, e a matéria não o mostra</h2>
+<div class="cols">
+<div>
+<h3>O problema</h3>
+<p>A reportagem relata arquivos corrompidos e encerramento antecipado, mas não explica por que sair é difícil. É o centro técnico da história.</p>
+<h3>Números</h3>
+<ul class="calc">
+<li>700 TB a 1 Gbps sustentado (125 MB/s) levam cerca de 65 dias de transferência contínua; a 10 Gbps, cerca de 6 a 7 dias.</li>
+<li>O gargalo real são os limites da API do Drive, a exportação do Takeout em blocos de até 50 GB e o teto de envio de 750 GB por dia por usuário quando o destino é outro ambiente Google.</li>
+<li>Com esse teto, só um dos cinco usuários pesados, com cerca de 126 TB, levaria uns 168 dias para reenviar seus arquivos.</li>
+<li>Docs, Planilhas e Apresentações são convertidos para formatos do Office ou ODF e perdem histórico de versões e comentários; o e-mail por IMAP é lento e sujeito a limites.</li>
+</ul>
+<p>Para centenas de TB, prazos de 30 dias ou de três meses são tecnicamente inviáveis.</p>
+</div>
+<div>
+<h3>Capacidade técnica</h3>
+<p>Uma migração dessa escala é um projeto de engenharia: inventário, priorização, ferramentas, testes de integridade e comunicação com milhares de usuários. Universidades americanas fizeram isso com equipes dedicadas por mais de um ano; a UFJF, com equipe reduzida, não tinha como.</p>
+<h3>Paralelo brasileiro</h3>
+<p>O Expresso, solução de e-mail do Serpro, foi indicado como solução nacional sob o Decreto 8.135/2013 e chegou a ter 500 mil contas. No início de 2016 tinha só 56 mil ativas, e em 2017 o Serpro abandonou o desenvolvimento e passou para o Serpro Mail, baseado em Zimbra. A lição: um destino soberano só funciona se tiver qualidade e equipe para sustentá-lo; do contrário, os usuários voltam ao fornecedor privado.</p>
+<h3>O que faltou</h3>
+<p>Explicar o custo de saída e apontar o remédio: cláusula de saída nos contratos, com prazo mínimo, exportação em formato aberto e apoio à migração, algo que a Lei 14.133/2021 permite e que a RNP, como intermediária, poderia ter negociado para todas.</p>
+</div>
+</div>
+<p class="verdict"><b>Peso alto. Reforçaria a tese:</b> é o mecanismo concreto da dependência.</p>
+</div>
+</section>
+
+<section id="paralelos" class="band">
+<div class="wrap">
+<h2>Paralelos: quem tinha capacidade técnica planejou, quem não tinha sofreu</h2>
+<div class="scroll">
+<table class="wide">
+<thead><tr><th scope="col">Onde</th><th scope="col">O que aconteceu</th><th scope="col">Lição para as federais</th></tr></thead>
+<tbody>
+<tr><td>Estados Unidos: Cornell, Michigan, UC Irvine, UW-Madison, Stanford</td><td>Mesmo aviso do Google em 2021. Projetos de redução de armazenamento com 15 meses ou mais, cotas por perfil e prazos escalonados para egressos.</td><td>A transição é possível quando há equipe dedicada e tempo de projeto.</td></tr>
+<tr><td>Países Baixos: SURF e SIVON</td><td>DPIA coletiva em 2021, riscos altos publicados, emenda contratual negociada e verificada em 2023.</td><td>O intermediário pode usar o poder de compra para impor condições e dar transparência.</td></tr>
+<tr><td>França: Ministério da Educação</td><td>Ofertas gratuitas do Microsoft 365 e do Google Workspace desaconselhadas desde 2021, confirmadas em 2022 e com circular pelo fim do uso em 2025.</td><td>Uma regra de soberania precisa de alternativa e de prazo para ser cumprida.</td></tr>
+<tr><td>Alemanha: Schleswig-Holstein</td><td>Projeto estadual para cerca de 30 mil servidores; mais de 40 mil caixas de e-mail migradas para software livre até 2025.</td><td>A alternativa viável é a escala coordenada, não cada órgão sozinho.</td></tr>
+<tr><td>Brasil: Expresso, do Serpro</td><td>Solução nacional sob o Decreto 8.135/2013; de 500 mil contas para 56 mil ativas e abandono em 2017.</td><td>Soberania sem qualidade e sem equipe não se sustenta.</td></tr>
+<tr><td>Brasil: C3SL, da UFPR</td><td>Data center de 1 PB, e-mail, Nextcloud e Matrix; piloto de 10 GB para 5 mil alunos, meta de 57 mil pessoas.</td><td>Funciona onde há grupo de pesquisa com competência; precisa de escala para servir outras universidades.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="recomendacoes" class="band">
+<div class="wrap">
+<h2>Recomendações: atacar a capacidade técnica antes de trocar de fornecedor</h2>
+<div class="cols">
+<div>
+<h3>Para as universidades</h3>
+<ul>
+<li>Inventariar contas ativas, volume armazenado e sistemas que usam o login do Google.</li>
+<li>Formalizar contrato, cotas por perfil, política para egressos e plano de saída.</li>
+<li>Elaborar o RIPD e documentar a base legal da transferência internacional.</li>
+<li>Investir em formação continuada da equipe em operação de nuvem, segurança e gestão de contratos.</li>
+</ul>
+<h3>Para a RNP</h3>
+<ul>
+<li>Publicar os termos negociados com Google e Microsoft.</li>
+<li>Fazer uma avaliação de impacto coletiva, como a da SURF, e negociar cláusulas de saída para todas.</li>
+<li>Avaliar um serviço federal compartilhado de e-mail e armazenamento em software livre, operado em escala.</li>
+</ul>
+</div>
+<div>
+<h3>Para o MEC e o governo federal</h3>
+<ul>
+<li>Seguir a recomendação do TCU: cargos específicos de TI e número mínimo de analistas e técnicos por instituição.</li>
+<li>Tornar a carreira de TI competitiva o bastante para reter profissionais.</li>
+<li>Regulamentar a contratação de nuvem educacional com exigência de portabilidade e transparência.</li>
+</ul>
+<h3>Para a imprensa</h3>
+<ul>
+<li>Pedir por LAI o termo de referência de cada contrato (edição e quantidade de licenças).</li>
+<li>Perguntar pela existência de RIPD e de plano de saída.</li>
+<li>Comparar o custo atual com o de um serviço compartilhado, com dados reais.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer id="fontes" class="band">
+<div class="wrap">
+<h2>Fontes e ressalvas</h2>
+<p class="text">Os valores dos contratos, as datas e as falas vêm da reportagem do Núcleo. Os cálculos marcados como estimativa são ilustrativos e partem das premissas indicadas. Os gráficos da reportagem e os documentos com link (contratos, acórdão, estudo USP/UnB) não foram consultados diretamente.</p>
+<ul>
+<li><a href="https://nucleo.jor.br/especiais/2026/12/02/como-o-google-entrou-de-graca-nas-universidades-publicas-brasileiras-e-elas-passaram-a-pagar-milhoes-por-seus-servicos/" target="_blank" rel="noopener">Núcleo Jornalismo: como o Google entrou de graça nas universidades públicas brasileiras</a></li>
+<li><a href="https://support.google.com/a/answer/14206754?hl=en" target="_blank" rel="noopener">Google Workspace for Education: preços e licenciamento</a></li>
+<li><a href="https://edu.google.com/workspace-for-education/editions/compare-editions" target="_blank" rel="noopener">Google: comparação das edições para educação</a></li>
+<li><a href="https://www.microsoft.com/en-us/education/products/microsoft-365-storage-options" target="_blank" rel="noopener">Microsoft 365 Education: opções de armazenamento</a></li>
+<li><a href="https://techcommunity.microsoft.com/blog/educationblog/program-updates-in-microsoft-365-for-education/3885932" target="_blank" rel="noopener">Microsoft: atualizações do programa para educação</a></li>
+<li><a href="https://portal.tcu.gov.br/imprensa/noticias/tribunal-avalia-governanca-em-ti-nas-universidades-federais" target="_blank" rel="noopener">TCU: governança de TI nas universidades federais</a></li>
+<li><a href="https://portal.tcu.gov.br/tecnologia-da-informacao/auditoria-sobre-modelo-de-ti" target="_blank" rel="noopener">TCU: auditoria sobre o modelo de TI das instituições federais</a></li>
+<li><a href="https://www.datacenterdynamics.com/br/not%C3%ADcias/tcu-indica-fragmenta%C3%A7%C3%A3o-de-data-centers-e-compras-de-ti-nas-institui%C3%A7%C3%B5es-federais/" target="_blank" rel="noopener">DCD: TCU indica fragmentação de data centers e compras de TI</a></li>
+<li><a href="https://it.cornell.edu/storage-program/background-why-cornell-google-services-are-changing" target="_blank" rel="noopener">Cornell: por que os serviços Google estão mudando</a></li>
+<li><a href="https://its.umich.edu/projects/google-storage" target="_blank" rel="noopener">Universidade de Michigan: Google Storage Project</a></li>
+<li><a href="https://oit.colorado.edu/node/29161" target="_blank" rel="noopener">Universidade do Colorado: limites de armazenamento do Google</a></li>
+<li><a href="https://privacycompany.eu/blog/verification-research-google-workspace-for-education-known-high-risks-resolved" target="_blank" rel="noopener">Privacy Company: verificação da DPIA do Google Workspace for Education</a></li>
+<li><a href="https://www.lemondeinformatique.fr/actualites/lire-l-education-nationale-exclut-les-offres-gratuites-office365-et-workspace-dans-les-ecoles-88617.html" target="_blank" rel="noopener">Le Monde Informatique: a Educação Nacional exclui as ofertas gratuitas</a></li>
+<li><a href="https://www.assemblee-nationale.fr/dyn/16/questions/QANR5L16QE971.pdf" target="_blank" rel="noopener">Assemblée nationale: resposta escrita do ministério</a></li>
+<li><a href="https://heise.de/-10733737" target="_blank" rel="noopener">heise: e-mail de Schleswig-Holstein migrado para software livre</a></li>
+<li><a href="https://www.baguete.com.br/noticias/serpro-troca-expresso-por-zimbra" target="_blank" rel="noopener">Baguete: Serpro troca Expresso por Zimbra</a></li>
+<li><a href="https://tiinside.com.br/05/11/2013/publicado-decreto-obriga-orgaos-federais-mail-rede-proprio-governo/" target="_blank" rel="noopener">TI Inside: decreto obriga órgãos federais a usar e-mail do próprio governo</a></li>
+</ul>
+<p class="meta">Análise elaborada em 3 de dezembro de 2026.</p>
+</div>
+</footer>
+<script>
+{
+  const pontos = [
+    { id: "a", nome: "Faltou custo total", x: -0.8, y: 3, p: 3, ef: "neg", lado: "r" },
+    { id: "b", nome: "Os 86 data centers", x: -0.45, y: 2, p: 2, ef: "neg", lado: "l" },
+    { id: "c", nome: "O desconto de 80%", x: 0, y: 3, p: 3, ef: "neu", lado: "a" },
+    { id: "d", nome: "A Microsoft fez igual", x: 0.72, y: 2, p: 2, ef: "pos", lado: "l" },
+    { id: "e", nome: "Gestão da UFJF", x: -0.25, y: 2.2, p: 2, ef: "neu", lado: "r" },
+    { id: "f", nome: "LGPD superficial", x: 0.55, y: 2.55, p: 2.5, ef: "pos", lado: "l" },
+    { id: "g", nome: "Usar não é depender", x: -0.02, y: 1.85, p: 2, ef: "neu", lado: "r" },
+    { id: "h", nome: "O custo de sair", x: 0.85, y: 3, p: 3, ef: "pos", lado: "a" },
+  ];
+  const pesos = [
+    { y: 3, t: "Peso alto" },
+    { y: 2.5, t: "Médio-alto" },
+    { y: 2, t: "Médio" },
+  ];
+  const svg = document.getElementById("mapa");
+
+  const rotulo = (q, cx, cy, r) => {
+    if (q.lado === "a") {
+      return `<text x="${cx}" y="${cy - r - 10}" text-anchor="middle">${q.nome}</text>`;
+    }
+    const dx = q.lado === "l" ? -(r + 8) : r + 8;
+    const anc = q.lado === "l" ? "end" : "start";
+    return `<text x="${cx + dx}" y="${cy}" text-anchor="${anc}" dominant-baseline="central">${q.nome}</text>`;
+  };
+
+  const draw = () => {
+    const W = svg.clientWidth;
+    const H = svg.clientHeight;
+    const small = W < 560;
+    const m = { l: small ? 14 : 92, r: small ? 14 : 24, t: 40, b: 70 };
+    const px = (x) => m.l + ((x + 1) / 2) * (W - m.l - m.r);
+    const py = (y) => m.t + ((3.25 - y) / 1.65) * (H - m.t - m.b);
+    const barY = H - 44;
+    const raio = (p) => (small ? 7 : 8) + p * (small ? 2.4 : 3.4);
+    const meio = px(0);
+    let out = `<rect class="qn" x="${m.l}" y="${m.t - 30}" width="${meio - m.l}" height="${barY - m.t + 22}"></rect>`;
+    out += `<rect class="qp" x="${meio}" y="${m.t - 30}" width="${W - m.r - meio}" height="${barY - m.t + 22}"></rect>`;
+    out += pesos.map((w) => {
+      const lab = small ? "" : `<text class="wlab" x="8" y="${py(w.y)}" dominant-baseline="central">${w.t}</text>`;
+      return `<line class="guide" x1="${m.l}" x2="${W - m.r}" y1="${py(w.y)}" y2="${py(w.y)}"></line>${lab}`;
+    }).join("");
+    out += `<line class="mid" x1="${meio}" x2="${meio}" y1="${m.t - 30}" y2="${barY - 8}"></line>`;
+    out += `<rect class="root" x="${m.l}" y="${barY}" width="${W - m.l - m.r}" height="34" rx="3"></rect>`;
+    const raiz = small ? "Raiz: déficit de capacidade técnica" : "Raiz comum: déficit de capacidade técnica das universidades";
+    out += `<text class="roottxt" x="${(m.l + W - m.r) / 2}" y="${barY + 17}">${raiz}</text>`;
+    out += pontos.map((q) => {
+      const cx = px(q.x);
+      const cy = py(q.y);
+      const r = raio(q.p);
+      const marca = `<path class="b-${q.ef}" d="M${cx - 6} ${barY} L${cx + 6} ${barY} L${cx} ${barY - 9} Z"></path>`;
+      const bola = `<circle class="b-${q.ef}" cx="${cx}" cy="${cy}" r="${r}"></circle>`;
+      const letra = `<text class="let${q.ef === "pos" ? " let-pos" : ""}" x="${cx}" y="${cy}">${q.id}</text>`;
+      return marca + bola + letra + (small ? "" : rotulo(q, cx, cy, r));
+    }).join("");
+    svg.innerHTML = out;
+  };
+
+  const observador = new ResizeObserver(draw);
+  observador.observe(svg);
+}
+</script>
+</body>
+</html>
