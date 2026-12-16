@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notas Finais LIAA e LEAS</title>
+<meta name="description" content="Matriz de notas finais das disciplinas LIAA e LEAS (PPGES, Unipampa, 2026/2).">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: coluna única; método no topo, uma matriz por disciplina e o ranking dos projetos. */
+  :root {
+    --bg: #fbfcfd;
+    --fg: #17212b;
+    --muted: #5b6875;
+    --rule: #dbe1e7;
+    --accent: #1f5f99;
+    --ok: #2e7d4f;
+    --ok-bg: #dcefe3;
+    --late: #9a6200;
+    --late-bg: #fbecc9;
+    --miss: #b3261e;
+    --miss-bg: #f7dcd9;
+    --off: #eef1f4;
+    --sans: "IBM Plex Sans", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #12171c;
+      --fg: #e4e9ee;
+      --muted: #9aa7b3;
+      --rule: #2b343d;
+      --accent: #7db5e8;
+      --ok: #7fd1a0;
+      --ok-bg: #1c3a29;
+      --late: #f0c05a;
+      --late-bg: #3d2f12;
+      --miss: #f2a29b;
+      --miss-bg: #45201d;
+      --off: #1b2229;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #12171c;
+    --fg: #e4e9ee;
+    --muted: #9aa7b3;
+    --rule: #2b343d;
+    --accent: #7db5e8;
+    --ok: #7fd1a0;
+    --ok-bg: #1c3a29;
+    --late: #f0c05a;
+    --late-bg: #3d2f12;
+    --miss: #f2a29b;
+    --miss-bg: #45201d;
+    --off: #1b2229;
+    color-scheme: dark;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-block: 2rem 3rem;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: grid;
+    gap: 2rem;
+  }
+  main > * {
+    min-width: 0;
+  }
+  section {
+    display: grid;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+  h1 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin: 0;
+    text-wrap: balance;
+  }
+  h2 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 0;
+  }
+  p,
+  ul {
+    margin: 0;
+    max-width: 80ch;
+  }
+  ul {
+    padding-left: 1.2rem;
+  }
+  .sub {
+    color: var(--muted);
+  }
+  a {
+    color: var(--accent);
+  }
+  .aviso {
+    margin-top: 0.5rem;
+    padding-left: 0.75rem;
+    border-left: 3px solid var(--accent);
+  }
+  .resumo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 1rem;
+  }
+  .resumo div {
+    border-left: 3px solid var(--rule);
+    padding-left: 0.75rem;
+    display: grid;
+  }
+  .resumo .n {
+    font-family: var(--mono);
+    font-size: 1.5rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .rotulo {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .rolagem {
+    position: relative;
+    overflow-x: auto;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+  }
+  .rolagem:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-variant-numeric: tabular-nums;
+  }
+  th,
+  td {
+    padding: 0.35rem 0.45rem;
+    border-bottom: 1px solid var(--rule);
+    text-align: center;
+    vertical-align: top;
+  }
+  thead th {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--muted);
+    vertical-align: bottom;
+    white-space: nowrap;
+  }
+  th.nome {
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  td.proj {
+    text-align: left;
+    min-width: 14rem;
+    max-width: 24rem;
+  }
+  td.just {
+    text-align: left;
+    min-width: 14rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+  .obs {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  td.num {
+    font-family: var(--mono);
+    font-size: 0.88rem;
+    white-space: nowrap;
+  }
+  td.vazio {
+    color: var(--muted);
+  }
+  td.nota {
+    font-family: var(--mono);
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  .conc {
+    display: inline-block;
+    width: 1.8rem;
+    line-height: 1.8rem;
+    border-radius: 4px;
+    font-family: var(--mono);
+    font-weight: 600;
+  }
+  .conc.ap {
+    background: var(--ok-bg);
+    color: var(--ok);
+  }
+  .conc.rp {
+    background: var(--miss-bg);
+    color: var(--miss);
+  }
+  .conc.cC,
+  .conc.cD {
+    background: var(--late-bg);
+    color: var(--late);
+  }
+  .conc.cD {
+    outline: 1px solid var(--miss);
+  }
+  tr.top td {
+    background: var(--ok-bg);
+  }
+  .pesos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.4rem 1.5rem;
+    padding: 0;
+    list-style: none;
+    max-width: none;
+  }
+  .pesos li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid var(--rule);
+    padding-block: 0.2rem;
+  }
+  .pesos b {
+    font-family: var(--mono);
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="sub"><a href="index.html">← Mapa dos projetos LIAA/LEAS/RC</a> · <a href="matriz-entregas.html">Matriz de entregas</a></p>
+    <h1>Notas finais: LIAA e LEAS, 2026/2</h1>
+    <p class="sub">PPGES, Unipampa. Proposta de notas calculada a partir das avaliações do mapa dos projetos (progresso, mérito, site, qualidade do site, vídeos), da frequência e da continuidade das apresentações em aula, da complexidade de cada projeto e da assiduidade das entregas no Google Classroom (16/12/2026 para LIAA e 14/12/2026 para LEAS). Nomes no formato da matriz de entregas: três primeiras letras do primeiro nome e iniciais dos demais.</p>
+    <p class="aviso"><strong>Página de uso interno, sem link no site.</strong> As notas são uma proposta e devem ser conferidas pelo professor antes do lançamento, em especial as linhas com observação.</p>
+  </header>
+
+  <section aria-labelledby="t-metodo">
+    <h2 id="t-metodo">Como a nota foi calculada</h2>
+    <ul class="pesos">
+      <li><span>Progresso do projeto</span><b>20%</b></li>
+      <li><span>Evolução contínua (quinzenas com apresentação)</span><b>15%</b></li>
+      <li><span>Mérito</span><b>15%</b></li>
+      <li><span>Vídeos</span><b>10%</b></li>
+      <li><span>Complexidade do projeto</span><b>10%</b></li>
+      <li><span>Frequência de apresentações em aula</span><b>10%</b></li>
+      <li><span>Site (existência e completude)</span><b>7,5%</b></li>
+      <li><span>Qualidade do site</span><b>7,5%</b></li>
+      <li><span>Assiduidade das entregas (individual)</span><b>5%</b></li>
+    </ul>
+    <ul>
+      <li><strong>Critérios do projeto (95%)</strong> são os mesmos para todos os integrantes; só a assiduidade (5%) é individual. Por isso, alunos do mesmo projeto ficam com notas equivalentes, que diferem apenas pela regularidade das entregas de cada um.</li>
+      <li><strong>Frequência</strong>: número de apresentações do projeto em aula, até 10 (10 ou mais valem o critério inteiro). <strong>Evolução contínua</strong>: em quantas das 7 quinzenas do semestre (de setembro à entrega final de 15/12) o projeto foi apresentado; premia quem evoluiu ao longo do semestre, e não só no fim.</li>
+      <li><strong>Projetos individuais</strong> contam integralmente; em duplas, a parcela do projeto é multiplicada por 0,95 e, em trios, por 0,90, porque o mesmo resultado exigiu menos esforço por pessoa.</li>
+      <li><strong>Escala</strong>: atingir 50% dos critérios corresponde a 6,0 (aprovação). Acima disso, a nota cresce linearmente até 10, valor dado a quem atinge o patamar do 5º melhor projeto (84% dos critérios); assim, os 5 melhores projetos ficam com 10. Abaixo de 50%, a nota vai de 1,0 a 5,9.</li>
+      <li><strong>Conceitos</strong>: A (9,0 a 10), B (7,5 a 8,9) e C (6,0 a 7,4) aprovam; D (4,0 a 5,9), E (2,5 a 3,9) e F (1,0 a 2,4) reprovam.</li>
+      <li><strong>Cada disciplina tem a sua nota.</strong> Quem cursa LIAA e LEAS aparece nas duas matrizes, com o projeto de cada disciplina. Cadastros do Classroom sem projeto identificado recebem nota só pela assiduidade e ficam reprovados, com observação para conferência.</li>
+    </ul>
+  </section>
+
+<section aria-labelledby="t-liaa">
+    <h2 id="t-liaa">LIAA</h2>
+    <p class="sub">48 alunos na matriz · 33 aprovados (A, B ou C) · 15 reprovados (D, E ou F)</p>
+    <div class="resumo"><div><span class="rotulo">Conceito A</span><span class="n">17</span></div><div><span class="rotulo">Conceito B</span><span class="n">12</span></div><div><span class="rotulo">Conceito C</span><span class="n">4</span></div><div><span class="rotulo">Conceito D</span><span class="n">4</span></div><div><span class="rotulo">Conceito E</span><span class="n">4</span></div><div><span class="rotulo">Conceito F</span><span class="n">7</span></div></div>
+    <section class="rolagem" aria-label="Tabela de notas de LIAA" tabindex="0">
+      <table>
+        <thead><tr><th scope="col" class="nome">Aluno</th><th scope="col">Projeto</th><th scope="col" title="Progresso (0 a 5)">Prog.</th><th scope="col" title="Mérito (0 a 5)">Mér.</th><th scope="col" title="Site (0 a 5)">Site</th><th scope="col" title="Qualidade do site (0 a 5)">Q. site</th><th scope="col" title="Vídeos (0 a 5)">Vídeos</th><th scope="col" title="Complexidade (1 a 5)">Compl.</th><th scope="col" title="Apresentações em aula">Apres.</th><th scope="col" title="Quinzenas com apresentação">Contin.</th><th scope="col" title="Integrantes">Equipe</th><th scope="col" title="Assiduidade das entregas (0 a 5)">Assid.</th><th scope="col" title="Percentual dos critérios atingido">Critérios</th><th scope="col">Nota</th><th scope="col">Conceito</th></tr></thead>
+        <tbody>
+<tr><th scope="row" class="nome">Luc. A. S. M.</th><td class="proj"><a href="lucas-alves-atencao.html">App de atenção da filha durante o estudo</a></td><td class="num">4</td><td class="num">4</td><td class="num">5</td><td class="num">4</td><td class="num">4</td><td class="num">4</td><td class="num">11</td><td class="num">7/7</td><td class="num">1</td><td class="num">3,9</td><td class="num">86%</td><td class="nota">10,0</td><td><span class="conc ap cA">A</span></td></tr>
+<tr><th scope="row" class="nome">Luc. M. F.</th><td class="proj"><a href="lucas-ferreira-arandu.html">Arandu: plugin agêntico para Unity</a></td><td class="num">5</td><td class="num">4</td><td class="num">5</td><td class="num">4</td><td class="num">4</td><td class="num">5</td><td class="num">14</td><td class="num">7/7</td><td class="num">1</td><td class="num">3,8</td><td class="num">92%</td><td class="nota">10,0</td><td><span class="conc ap cA">A</span></td></tr>
+<tr><th scope="row" class="nome">Mar. Lur. R. R.</th><td class="proj"><a href="maria-lurdes-incendio.html">Detecção de incêndios: validação de datasets de imagens</a></td><td class="num">4</td><td class="num">4</td><td class="num">5</td><td class="num">5</td><td class="num">5</td><td class="num">3</td><td class="num">10</td><td class="num">7/7</td><td class="num">2</td><td class="num">4,3</td><td class="num">84%</td><td class="nota">10,0</td><td><span class="conc ap cA">A</span></td></tr>
+<tr><th scope="row" class="nome">Cri. E. K. A.</th><td class="proj"><a href="cristian-jailbreak-ptbr.html">Juízes LLM para jailbreak em PT-BR</a></td><td class="num">5</td><td class="num">4</td><td class="num">5</td><td class="num">5</td><td class="num">5</td><td class="num">4</td><td class="num">7</td><td class="num">5/7</td><td class="num">1</td><td class="num">3,3</td><td class="num">86%</td><td class="nota">10,0</td><td><span class="conc ap cA">A</span></td></tr>
+<tr><th scope="row" class="nome">Elt. H. L. G.</th><td class="proj"><a href="elton-recon.html">Recon AI</a></td><td class="num">4</td><td class="num">4</td><td class="num">5</td><td class="num">5</td><td class="num">4</td><td class="num">4</td><td class="num">8</td><td class="num">6/7</td><td class="num">1</td><td class="num">3,8</td><td class="num">84%</td><td class="nota">10,0</td><td><span class="conc ap cA">A</span></td></tr>
+<tr><th scope="row" class="nome">Die. S. A.</th><td class="proj"><a href="diego-acoes.html">Agente de teses de investimento</a></td><td class="num">5</td><td class="num">4</td><td class="num">4</td><td class="num">3</td><td class="num">3</td><td class="num">4</td><td class="num">9</td><td class="num">6/7</td><td class="num">1</td><td class="num">4,0</td><td class="num">82%</td><td class="nota">9,9</td><td><span class="conc ap cA">A</span></td></tr>
+<tr><th scope="row" class="nome">Mar. H. S. C.</th><td class="proj"><a href="maria-lurdes-incendio.html">Detecção de incêndios: validação de datasets de imagens</a><span class="obs">vínculo provável com o cadastro Mar. H. S. C.; confirmar</span></td><td class="num">4</td><td class="num">4</td><td class="num">5</td><td class="num">5</td><td class="num">5</td><td class="num">3</td><td class="num">10</td><td class="num">7/7</td><td class="num">2</td><td class="num">2,9</td><td class="num">83%</td><td class="nota">9,9</td><td><span class="conc ap cA">A</span></td></tr>
+<tr><th scope="row" class="nome">Car. A. S.</th><td class="proj"><a href="carlos-vistorias.html">Marca, modelo e cor em fotos de vistoria veicular</a></td><td class="num">5</td><td class="num">4</td><td class="num">5</td><td class="num">5</td><td class="num">4</td><td class="num">4</td><td class="num">7</td><td class="num">4/7</td><td class="num">1</td><td class="num">4,0</td><td class="num">83%</td><td class="nota">9,9</td><td><span class="conc ap cA">A</span></td></tr>
+<tr><th scope="row" class="nome">Gab. H. F. G.</th><td class="proj"><a href="gabriel-uml.html">UML × IA</a></td><td class="num">5</td><td class="num">4</td><td class="num">3</td><td class="num">3</td><td class="num">3</td><td class="num">3</td><td class="num">11</td><td class="num">6/7</td><td class="num">1</td><td class="num">4,8</td><td class="num">81%</td><td class="nota">9,6</td><td><span class="conc ap cA">A</span></td></tr>
+<tr><th scope="row" class="nome">Bea. R. M.</th><td class="proj"><a href="beatriz-scanners.html">Relatórios de scanners de vulnerabilidade para JSON</a></td><td class="num">4</td><td class="num">4</td><td class="num">5</td><td class="num">5</td><td class="num">5</td><td class="num">4</td><td class="num">6</td><td class="num">5/7</td><td class="num">2</td><td class="num">3,8</td><td class="num">78%</td><td class="nota">9,3</td><td><span class="conc ap cA">A</span></td></tr>
+<tr><th scope="row" class="nome">Fer. H. S. M.</th><td class="proj"><a href="fernando-saude-mental.html">Sinais de depressão e ansiedade em textos</a></td><td class="num">4</td><td class="num">3</td><td class="num">5</td><td class="num">4</td><td class="num">4</td><td class="num">3</td><td class="num">8</td><td class="num">6/7</td><td class="num">1</td><td class="num">4,1</td><td class="num">77%</td><td class="nota">9,3</td><td><span class="conc ap cA">A</span></td></tr>
+<tr><th scope="row" class="nome">Gabriel B. (sem cadastro)</th><td class="proj"><a href="alisson-emg.html">Classificação de gestos por EMG com TinyML</a><span class="obs">participação na disciplina incerta e sem cadastro no Classroom; confirmar</span></td><td class="num">5</td><td class="num">4</td><td class="num">5</td><td class="num">4</td><td class="num">3</td><td class="num">5</td><td class="num">7</td><td class="num">4/7</td><td class="num">2</td><td class="num">–</td><td class="num">77%</td><td class="nota">9,2</td><td><span class="conc ap cA">A</span></td></tr>
+<tr><th scope="row" class="nome">Jeo. A. E. C.</th><td class="proj"><a href="jeorgel-pm25.html">Previsão de curto prazo de PM2.5 em Luanda</a></td><td class="num">4</td><td class="num">4</td><td class="num">4</td><td class="num">4</td><td class="num">4</td><td class="num">3</td><td class="num">9</td><td class="num">6/7</td><td class="num">1</td><td class="num">1,1</td><td class="num">77%</td><td class="nota">9,2</td><td><span class="conc ap cA">A</span></td></tr>
+<tr><th scope="row" class="nome">All. C. C. O.</th><td class="proj"><a href="alisson-emg.html">Classificação de gestos por EMG com TinyML</a></td><td class="num">5</td><td class="num">4</td><td class="num">5</td><td class="num">4</td><td class="num">3</td><td class="num">5</td><td class="num">7</td><td class="num">4/7</td><td class="num">2</td><td class="num">2,8</td><td class="num">76%</td><td class="nota">9,1</td><td><span class="conc ap cA">A</span></td></tr>
+<tr><th scope="row" class="nome">Apa. S. V. J.</th><td class="proj"><a href="aparecido-firewall.html">Faro: regras de firewall geradas com IA</a></td><td class="num">3</td><td class="num">3</td><td class="num">5</td><td class="num">3</td><td class="num">3</td><td class="num">4</td><td class="num">11</td><td class="num">7/7</td><td class="num">1</td><td class="num">3,9</td><td class="num">76%</td><td class="nota">9,1</td><td><span class="conc ap cA">A</span></td></tr>
+<tr><th scope="row" class="nome">Gui. M. S. K.</th><td class="proj"><a href="beatriz-scanners.html">Relatórios de scanners de vulnerabilidade para JSON</a></td><td class="num">4</td><td class="num">4</td><td class="num">5</td><td class="num">5</td><td class="num">5</td><td class="num">4</td><td class="num">6</td><td class="num">5/7</td><td class="num">2</td><td class="num">2,4</td><td class="num">76%</td><td class="nota">9,1</td><td><span class="conc ap cA">A</span></td></tr>
+<tr><th scope="row" class="nome">Fil. G. S.</th><td class="proj"><a href="felipe-prd2spec.html">PRD2Spec</a></td><td class="num">5</td><td class="num">4</td><td class="num">4</td><td class="num">5</td><td class="num">0</td><td class="num">4</td><td class="num">7</td><td class="num">5/7</td><td class="num">1</td><td class="num">4,3</td><td class="num">75%</td><td class="nota">9,0</td><td><span class="conc ap cA">A</span></td></tr>
+<tr><th scope="row" class="nome">Uli. T. M. G.</th><td class="proj"><a href="ulisses-pong.html">Pong com aprendizado por reforço</a></td><td class="num">4</td><td class="num">3</td><td class="num">4</td><td class="num">4</td><td class="num">4</td><td class="num">3</td><td class="num">8</td><td class="num">5/7</td><td class="num">1</td><td class="num">3,9</td><td class="num">74%</td><td class="nota">8,8</td><td><span class="conc ap cB">B</span></td></tr>
+<tr><th scope="row" class="nome">Eri. L. G. A.</th><td class="proj"><a href="erickson.html">Detecção de tráfego malicioso com ML</a></td><td class="num">4</td><td class="num">3</td><td class="num">4</td><td class="num">2</td><td class="num">3</td><td class="num">3</td><td class="num">9</td><td class="num">6/7</td><td class="num">1</td><td class="num">4,6</td><td class="num">72%</td><td class="nota">8,7</td><td><span class="conc ap cB">B</span></td></tr>
+<tr><th scope="row" class="nome">Pau. N. A. C. F.</th><td class="proj"><a href="paulo-dislexia.html">Motor de dificuldade adaptativa para jogos de dislexia</a></td><td class="num">4</td><td class="num">4</td><td class="num">4</td><td class="num">5</td><td class="num">0</td><td class="num">4</td><td class="num">8</td><td class="num">5/7</td><td class="num">1</td><td class="num">1,5</td><td class="num">70%</td><td class="nota">8,3</td><td><span class="conc ap cB">B</span></td></tr>
+<tr><th scope="row" class="nome">Jud. O. M. A.</th><td class="proj"><a href="judith-smart-stock.html">Smart Stock Vision</a></td><td class="num">3</td><td class="num">3</td><td class="num">4</td><td class="num">4</td><td class="num">4</td><td class="num">3</td><td class="num">7</td><td class="num">5/7</td><td class="num">1</td><td class="num">4,5</td><td class="num">69%</td><td class="nota">8,3</td><td><span class="conc ap cB">B</span></td></tr>
+<tr><th scope="row" class="nome">Eri. R. F.</th><td class="proj"><a href="eric-pedro-andre-rubrik.html">Rubrik Pro: gateway multimodelo</a></td><td class="num">4</td><td class="num">3</td><td class="num">5</td><td class="num">4</td><td class="num">5</td><td class="num">3</td><td class="num">6</td><td class="num">5/7</td><td class="num">3</td><td class="num">4,1</td><td class="num">68%</td><td class="nota">8,2</td><td><span class="conc ap cB">B</span></td></tr>
+<tr><th scope="row" class="nome">Douglas (sem cadastro)</th><td class="proj"><a href="adilson-douglas-incidentes.html">Registro inteligente de incidentes no CESUP</a><span class="obs">sem cadastro localizado no Classroom; nota sem o critério de assiduidade</span></td><td class="num">3</td><td class="num">3</td><td class="num">4</td><td class="num">4</td><td class="num">4</td><td class="num">4</td><td class="num">8</td><td class="num">5/7</td><td class="num">2</td><td class="num">–</td><td class="num">68%</td><td class="nota">8,1</td><td><span class="conc ap cB">B</span></td></tr>
+<tr><th scope="row" class="nome">Mat. M. M.</th><td class="proj"><a href="matheus-provedor.html">Detecção de anomalias na rede de um provedor</a></td><td class="num">3</td><td class="num">3</td><td class="num">4</td><td class="num">4</td><td class="num">3</td><td class="num">4</td><td class="num">7</td><td class="num">6/7</td><td class="num">1</td><td class="num">0,2</td><td class="num">67%</td><td class="nota">8,0</td><td><span class="conc ap cB">B</span></td></tr>
+<tr><th scope="row" class="nome">Adi. E. P.</th><td class="proj"><a href="adilson-douglas-incidentes.html">Registro inteligente de incidentes no CESUP</a></td><td class="num">3</td><td class="num">3</td><td class="num">4</td><td class="num">4</td><td class="num">4</td><td class="num">4</td><td class="num">8</td><td class="num">5/7</td><td class="num">2</td><td class="num">1,6</td><td class="num">66%</td><td class="nota">7,9</td><td><span class="conc ap cB">B</span></td></tr>
+<tr><th scope="row" class="nome">Jam. N. G. M.</th><td class="proj"><a href="jamilli-navega.html">Navega</a></td><td class="num">3</td><td class="num">4</td><td class="num">4</td><td class="num">5</td><td class="num">2</td><td class="num">3</td><td class="num">5</td><td class="num">4/7</td><td class="num">1</td><td class="num">4,2</td><td class="num">65%</td><td class="nota">7,8</td><td><span class="conc ap cB">B</span></td></tr>
+<tr><th scope="row" class="nome">Ped. G. S. A.</th><td class="proj"><a href="eric-pedro-andre-rubrik.html">Rubrik Pro: gateway multimodelo</a></td><td class="num">4</td><td class="num">3</td><td class="num">5</td><td class="num">4</td><td class="num">5</td><td class="num">3</td><td class="num">6</td><td class="num">5/7</td><td class="num">3</td><td class="num">0,7</td><td class="num">65%</td><td class="nota">7,8</td><td><span class="conc ap cB">B</span></td></tr>
+<tr><th scope="row" class="nome">And. L. G. M.</th><td class="proj"><a href="eric-pedro-andre-rubrik.html">Rubrik Pro: gateway multimodelo</a><span class="obs">nenhuma entrega no Classroom da LIAA; confirmar se é o mesmo André da LEAS</span></td><td class="num">4</td><td class="num">3</td><td class="num">5</td><td class="num">4</td><td class="num">5</td><td class="num">3</td><td class="num">6</td><td class="num">5/7</td><td class="num">3</td><td class="num">0,0</td><td class="num">64%</td><td class="nota">7,7</td><td><span class="conc ap cB">B</span></td></tr>
+<tr><th scope="row" class="nome">Edu. M. J.</th><td class="proj"><a href="eduardo-silver-bullet.html">Silver Bullet: apoio inteligente à gestão de projetos</a></td><td class="num">3</td><td class="num">3</td><td class="num">4</td><td class="num">4</td><td class="num">4</td><td class="num">4</td><td class="num">3</td><td class="num">3/7</td><td class="num">1</td><td class="num">4,5</td><td class="num">63%</td><td class="nota">7,5</td><td><span class="conc ap cB">B</span></td></tr>
+<tr><th scope="row" class="nome">Pri. S.</th><td class="proj"><a href="priscila-siem.html">LLMs avaliando regras de SIEM (Wazuh)</a></td><td class="num">4</td><td class="num">4</td><td class="num">4</td><td class="num">3</td><td class="num">0</td><td class="num">3</td><td class="num">4</td><td class="num">3/7</td><td class="num">1</td><td class="num">2,8</td><td class="num">58%</td><td class="nota">6,9</td><td><span class="conc ap cC">C</span></td></tr>
+<tr><th scope="row" class="nome">Mar. Lui. R. R.</th><td class="proj"><a href="mluiza-mariana-ecommerce.html">Inteligência multidimensional para e-commerce</a></td><td class="num">3</td><td class="num">3</td><td class="num">3</td><td class="num">3</td><td class="num">2</td><td class="num">3</td><td class="num">5</td><td class="num">5/7</td><td class="num">2</td><td class="num">1,9</td><td class="num">55%</td><td class="nota">6,6</td><td><span class="conc ap cC">C</span></td></tr>
+<tr><th scope="row" class="nome">Mar. K. L.</th><td class="proj"><a href="mluiza-mariana-ecommerce.html">Inteligência multidimensional para e-commerce</a></td><td class="num">3</td><td class="num">3</td><td class="num">3</td><td class="num">3</td><td class="num">2</td><td class="num">3</td><td class="num">5</td><td class="num">5/7</td><td class="num">2</td><td class="num">1,1</td><td class="num">54%</td><td class="nota">6,5</td><td><span class="conc ap cC">C</span></td></tr>
+<tr><th scope="row" class="nome">Gia. E. O.</th><td class="proj"><a href="gian-dentia.html">Dentia: apoio ao diagnóstico odontológico</a></td><td class="num">3</td><td class="num">4</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">4</td><td class="num">5</td><td class="num">5/7</td><td class="num">1</td><td class="num">2,4</td><td class="num">50%</td><td class="nota">6,0</td><td><span class="conc ap cC">C</span></td></tr>
+<tr><th scope="row" class="nome">Emi. N. D.</th><td class="proj"><a href="leonardo-viagem.html">Paradas de viagem com IA</a></td><td class="num">2</td><td class="num">4</td><td class="num">3</td><td class="num">4</td><td class="num">4</td><td class="num">3</td><td class="num">1</td><td class="num">2/7</td><td class="num">3</td><td class="num">3,6</td><td class="num">48%</td><td class="nota">5,8</td><td><span class="conc rp cD">D</span></td></tr>
+<tr><th scope="row" class="nome">Leo. P. O.</th><td class="proj"><a href="leonardo-viagem.html">Paradas de viagem com IA</a></td><td class="num">2</td><td class="num">4</td><td class="num">3</td><td class="num">4</td><td class="num">4</td><td class="num">3</td><td class="num">1</td><td class="num">2/7</td><td class="num">3</td><td class="num">3,6</td><td class="num">48%</td><td class="nota">5,8</td><td><span class="conc rp cD">D</span></td></tr>
+<tr><th scope="row" class="nome">Gui. R. V.</th><td class="proj"><a href="leonardo-viagem.html">Paradas de viagem com IA</a></td><td class="num">2</td><td class="num">4</td><td class="num">3</td><td class="num">4</td><td class="num">4</td><td class="num">3</td><td class="num">1</td><td class="num">2/7</td><td class="num">3</td><td class="num">0,5</td><td class="num">45%</td><td class="nota">5,5</td><td><span class="conc rp cD">D</span></td></tr>
+<tr><th scope="row" class="nome">Mai. F. W. C.</th><td class="proj"><a href="maicon-rag-legado.html">RAG local para manutenção de sistemas legados</a></td><td class="num">1</td><td class="num">4</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">4</td><td class="num">2</td><td class="num">2/7</td><td class="num">1</td><td class="num">0,5</td><td class="num">31%</td><td class="nota">4,1</td><td><span class="conc rp cD">D</span></td></tr>
+<tr><th scope="row" class="nome">Ema. C. F.</th><td class="proj"><a href="emanuel-mentoria.html">Mentoria</a></td><td class="num">1</td><td class="num">4</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">4</td><td class="num">1</td><td class="num">1/7</td><td class="num">1</td><td class="num">0,3</td><td class="num">27%</td><td class="nota">3,7</td><td><span class="conc rp cE">E</span></td></tr>
+<tr><th scope="row" class="nome">Gui. B.</th><td class="proj"><a href="guilherme-estudos.html">Assistente de estudos com IA</a></td><td class="num">1</td><td class="num">3</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">2</td><td class="num">1</td><td class="num">1/7</td><td class="num">1</td><td class="num">0,5</td><td class="num">21%</td><td class="nota">3,1</td><td><span class="conc rp cE">E</span></td></tr>
+<tr><th scope="row" class="nome">Ede. C. S.</th><td class="proj"><a href="edlin-rag-uml.html">Livro de UML interativo com IA</a></td><td class="num">1</td><td class="num">3</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">2</td><td class="num">1</td><td class="num">1/7</td><td class="num">1</td><td class="num">0,8</td><td class="num">21%</td><td class="nota">3,1</td><td><span class="conc rp cE">E</span></td></tr>
+<tr><th scope="row" class="nome">Jul. M. A. B.</th><td class="proj"><a href="julio-ids2017.html">Tráfego benigno ou malicioso no CIC-IDS2017</a></td><td class="num">1</td><td class="num">3</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">2</td><td class="num">1</td><td class="num">1/7</td><td class="num">1</td><td class="num">0,9</td><td class="num">21%</td><td class="nota">3,1</td><td><span class="conc rp cE">E</span></td></tr>
+<tr><th scope="row" class="nome">Luc. F. S.</th><td class="proj"><span class="sub">sem projeto</span><span class="obs">sem projeto identificado nesta disciplina; tem entregas no Classroom; conferir se há projeto</span></td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num">2,8</td><td class="num">3%</td><td class="nota">1,3</td><td><span class="conc rp cF">F</span></td></tr>
+<tr><th scope="row" class="nome">Ari. V. O.</th><td class="proj"><span class="sub">sem projeto</span><span class="obs">sem projeto identificado nesta disciplina</span></td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num">0,5</td><td class="num">1%</td><td class="nota">1,1</td><td><span class="conc rp cF">F</span></td></tr>
+<tr><th scope="row" class="nome">Art. F. M.</th><td class="proj"><span class="sub">sem projeto</span><span class="obs">sem projeto identificado nesta disciplina; tem entregas no Classroom; conferir se há projeto</span></td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num">1,2</td><td class="num">1%</td><td class="nota">1,1</td><td><span class="conc rp cF">F</span></td></tr>
+<tr><th scope="row" class="nome">Edu. C. V.</th><td class="proj"><span class="sub">sem projeto</span><span class="obs">sem projeto identificado nesta disciplina</span></td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num">0,7</td><td class="num">1%</td><td class="nota">1,1</td><td><span class="conc rp cF">F</span></td></tr>
+<tr><th scope="row" class="nome">Chr. O. B.</th><td class="proj"><span class="sub">sem projeto</span><span class="obs">sem projeto identificado nesta disciplina</span></td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num">0,0</td><td class="num">0%</td><td class="nota">1,0</td><td><span class="conc rp cF">F</span></td></tr>
+<tr><th scope="row" class="nome">Vin. D. R.</th><td class="proj"><span class="sub">sem projeto</span><span class="obs">sem projeto identificado nesta disciplina</span></td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num">0,0</td><td class="num">0%</td><td class="nota">1,0</td><td><span class="conc rp cF">F</span></td></tr>
+<tr><th scope="row" class="nome">Vin. S. B.</th><td class="proj"><span class="sub">sem projeto</span><span class="obs">sem projeto identificado nesta disciplina</span></td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num">0,0</td><td class="num">0%</td><td class="nota">1,0</td><td><span class="conc rp cF">F</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+  </section>
+
+<section aria-labelledby="t-leas">
+    <h2 id="t-leas">LEAS</h2>
+    <p class="sub">23 alunos na matriz · 11 aprovados (A, B ou C) · 12 reprovados (D, E ou F)</p>
+    <div class="resumo"><div><span class="rotulo">Conceito A</span><span class="n">5</span></div><div><span class="rotulo">Conceito B</span><span class="n">1</span></div><div><span class="rotulo">Conceito C</span><span class="n">5</span></div><div><span class="rotulo">Conceito D</span><span class="n">0</span></div><div><span class="rotulo">Conceito E</span><span class="n">0</span></div><div><span class="rotulo">Conceito F</span><span class="n">12</span></div></div>
+    <section class="rolagem" aria-label="Tabela de notas de LEAS" tabindex="0">
+      <table>
+        <thead><tr><th scope="col" class="nome">Aluno</th><th scope="col">Projeto</th><th scope="col" title="Progresso (0 a 5)">Prog.</th><th scope="col" title="Mérito (0 a 5)">Mér.</th><th scope="col" title="Site (0 a 5)">Site</th><th scope="col" title="Qualidade do site (0 a 5)">Q. site</th><th scope="col" title="Vídeos (0 a 5)">Vídeos</th><th scope="col" title="Complexidade (1 a 5)">Compl.</th><th scope="col" title="Apresentações em aula">Apres.</th><th scope="col" title="Quinzenas com apresentação">Contin.</th><th scope="col" title="Integrantes">Equipe</th><th scope="col" title="Assiduidade das entregas (0 a 5)">Assid.</th><th scope="col" title="Percentual dos critérios atingido">Critérios</th><th scope="col">Nota</th><th scope="col">Conceito</th></tr></thead>
+        <tbody>
+<tr><th scope="row" class="nome">Mar. H. S. C.</th><td class="proj"><a href="maria-lurdes-incendio.html">Detecção de incêndios: validação de datasets de imagens</a><span class="obs">vínculo provável com o cadastro Mar. H. S. C.; confirmar</span></td><td class="num">4</td><td class="num">4</td><td class="num">5</td><td class="num">5</td><td class="num">5</td><td class="num">3</td><td class="num">10</td><td class="num">7/7</td><td class="num">2</td><td class="num">3,6</td><td class="num">83%</td><td class="nota">10,0</td><td><span class="conc ap cA">A</span></td></tr>
+<tr><th scope="row" class="nome">Mar. Lur. R. R.</th><td class="proj"><a href="maria-lurdes-incendio.html">Detecção de incêndios: validação de datasets de imagens</a></td><td class="num">4</td><td class="num">4</td><td class="num">5</td><td class="num">5</td><td class="num">5</td><td class="num">3</td><td class="num">10</td><td class="num">7/7</td><td class="num">2</td><td class="num">4,1</td><td class="num">84%</td><td class="nota">10,0</td><td><span class="conc ap cA">A</span></td></tr>
+<tr><th scope="row" class="nome">Edu. P. T.</th><td class="proj"><a href="leas-avaliacao-llm.html">LLMs como avaliadores de artefatos (T7 a T9)</a></td><td class="num">5</td><td class="num">4</td><td class="num">5</td><td class="num">5</td><td class="num">5</td><td class="num">5</td><td class="num">11</td><td class="num">6/7</td><td class="num">3</td><td class="num">3,0</td><td class="num">84%</td><td class="nota">10,0</td><td><span class="conc ap cA">A</span></td></tr>
+<tr><th scope="row" class="nome">Rei. Z. W.</th><td class="proj"><a href="leas-avaliacao-llm.html">LLMs como avaliadores de artefatos (T7 a T9)</a></td><td class="num">5</td><td class="num">4</td><td class="num">5</td><td class="num">5</td><td class="num">5</td><td class="num">5</td><td class="num">11</td><td class="num">6/7</td><td class="num">3</td><td class="num">3,9</td><td class="num">85%</td><td class="nota">10,0</td><td><span class="conc ap cA">A</span></td></tr>
+<tr><th scope="row" class="nome">Mig. Â. B. M.</th><td class="proj"><a href="leas-avaliacao-llm.html">LLMs como avaliadores de artefatos (T7 a T9)</a></td><td class="num">5</td><td class="num">4</td><td class="num">5</td><td class="num">5</td><td class="num">5</td><td class="num">5</td><td class="num">11</td><td class="num">6/7</td><td class="num">3</td><td class="num">1,4</td><td class="num">82%</td><td class="nota">9,8</td><td><span class="conc ap cA">A</span></td></tr>
+<tr><th scope="row" class="nome">Fer. H. S. M.</th><td class="proj"><a href="fernando-securepath.html">SecurePath CLI: scanner estático de segredos</a></td><td class="num">4</td><td class="num">3</td><td class="num">4</td><td class="num">4</td><td class="num">3</td><td class="num">3</td><td class="num">5</td><td class="num">3/7</td><td class="num">1</td><td class="num">4,4</td><td class="num">65%</td><td class="nota">7,8</td><td><span class="conc ap cB">B</span></td></tr>
+<tr><th scope="row" class="nome">Ale. S. P. S.</th><td class="proj"><a href="alex-incidentes-artefatos.html">Base sintética de incidentes como artefato reprodutível</a></td><td class="num">3</td><td class="num">4</td><td class="num">5</td><td class="num">4</td><td class="num">4</td><td class="num">3</td><td class="num">2</td><td class="num">2/7</td><td class="num">1</td><td class="num">3,9</td><td class="num">62%</td><td class="nota">7,4</td><td><span class="conc ap cC">C</span></td></tr>
+<tr><th scope="row" class="nome">Cri. E. K. A.</th><td class="proj"><a href="leas-fluxo-artefatos.html">Novo sistema de avaliação de artefatos com IA</a></td><td class="num">4</td><td class="num">5</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">4</td><td class="num">7</td><td class="num">6/7</td><td class="num">2</td><td class="num">3,9</td><td class="num">60%</td><td class="nota">7,2</td><td><span class="conc ap cC">C</span></td></tr>
+<tr><th scope="row" class="nome">Eri. R. F.</th><td class="proj"><a href="leas-eric-andre.html">Artigos de avaliação de artefatos, GitExpert Check e auditoria de senhas</a></td><td class="num">2</td><td class="num">3</td><td class="num">5</td><td class="num">4</td><td class="num">4</td><td class="num">2</td><td class="num">6</td><td class="num">4/7</td><td class="num">2</td><td class="num">4,4</td><td class="num">59%</td><td class="nota">7,0</td><td><span class="conc ap cC">C</span></td></tr>
+<tr><th scope="row" class="nome">Bea. R. M.</th><td class="proj"><a href="leas-fluxo-artefatos.html">Novo sistema de avaliação de artefatos com IA</a></td><td class="num">4</td><td class="num">5</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">4</td><td class="num">7</td><td class="num">6/7</td><td class="num">2</td><td class="num">2,3</td><td class="num">58%</td><td class="nota">7,0</td><td><span class="conc ap cC">C</span></td></tr>
+<tr><th scope="row" class="nome">And. L. G. M.</th><td class="proj"><a href="leas-eric-andre.html">Artigos de avaliação de artefatos, GitExpert Check e auditoria de senhas</a></td><td class="num">2</td><td class="num">3</td><td class="num">5</td><td class="num">4</td><td class="num">4</td><td class="num">2</td><td class="num">6</td><td class="num">4/7</td><td class="num">2</td><td class="num">1,4</td><td class="num">56%</td><td class="nota">6,7</td><td><span class="conc ap cC">C</span></td></tr>
+<tr><th scope="row" class="nome">Rui. Q. R.</th><td class="proj"><span class="sub">sem projeto</span><span class="obs">sem projeto identificado nesta disciplina; tem entregas no Classroom; conferir se há projeto</span></td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num">3,3</td><td class="num">3%</td><td class="nota">1,3</td><td><span class="conc rp cF">F</span></td></tr>
+<tr><th scope="row" class="nome">Ari. V. O.</th><td class="proj"><span class="sub">sem projeto</span><span class="obs">sem projeto identificado nesta disciplina</span></td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num">0,5</td><td class="num">0%</td><td class="nota">1,1</td><td><span class="conc rp cF">F</span></td></tr>
+<tr><th scope="row" class="nome">Sam. A. F. M.</th><td class="proj"><span class="sub">sem projeto</span><span class="obs">sem projeto identificado nesta disciplina</span></td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num">0,8</td><td class="num">1%</td><td class="nota">1,1</td><td><span class="conc rp cF">F</span></td></tr>
+<tr><th scope="row" class="nome">Chr. O. B.</th><td class="proj"><span class="sub">sem projeto</span><span class="obs">sem projeto identificado nesta disciplina</span></td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num">0,0</td><td class="num">0%</td><td class="nota">1,0</td><td><span class="conc rp cF">F</span></td></tr>
+<tr><th scope="row" class="nome">Die. F. S.</th><td class="proj"><span class="sub">sem projeto</span><span class="obs">sem projeto identificado nesta disciplina</span></td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num">0,0</td><td class="num">0%</td><td class="nota">1,0</td><td><span class="conc rp cF">F</span></td></tr>
+<tr><th scope="row" class="nome">Gui. M. B.</th><td class="proj"><span class="sub">sem projeto</span><span class="obs">sem projeto identificado nesta disciplina</span></td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num">0,0</td><td class="num">0%</td><td class="nota">1,0</td><td><span class="conc rp cF">F</span></td></tr>
+<tr><th scope="row" class="nome">Kau. J. D.</th><td class="proj"><span class="sub">sem projeto</span><span class="obs">sem projeto identificado nesta disciplina</span></td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num">0,0</td><td class="num">0%</td><td class="nota">1,0</td><td><span class="conc rp cF">F</span></td></tr>
+<tr><th scope="row" class="nome">Kel. M. C.</th><td class="proj"><span class="sub">sem projeto</span><span class="obs">sem projeto identificado nesta disciplina</span></td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num">0,0</td><td class="num">0%</td><td class="nota">1,0</td><td><span class="conc rp cF">F</span></td></tr>
+<tr><th scope="row" class="nome">Leo. P. O.</th><td class="proj"><span class="sub">sem projeto</span><span class="obs">sem projeto identificado nesta disciplina</span></td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num">0,4</td><td class="num">0%</td><td class="nota">1,0</td><td><span class="conc rp cF">F</span></td></tr>
+<tr><th scope="row" class="nome">Mai. V. B.</th><td class="proj"><span class="sub">sem projeto</span><span class="obs">sem projeto identificado nesta disciplina</span></td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num">0,0</td><td class="num">0%</td><td class="nota">1,0</td><td><span class="conc rp cF">F</span></td></tr>
+<tr><th scope="row" class="nome">Ped. G. S. A.</th><td class="proj"><span class="sub">sem projeto</span><span class="obs">sem projeto identificado nesta disciplina</span></td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num">0,0</td><td class="num">0%</td><td class="nota">1,0</td><td><span class="conc rp cF">F</span></td></tr>
+<tr><th scope="row" class="nome">Vin. S. S.</th><td class="proj"><span class="sub">sem projeto</span><span class="obs">sem projeto identificado nesta disciplina</span></td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num vazio">–</td><td class="num">0,0</td><td class="num">0%</td><td class="nota">1,0</td><td><span class="conc rp cF">F</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+  </section>
+
+  <section aria-labelledby="t-ranking">
+    <h2 id="t-ranking">Classificação dos projetos</h2>
+    <p class="sub">Percentual dos critérios atingido por projeto, com a assiduidade média dos integrantes. Os 5 primeiros (em destaque) definem a nota 10.</p>
+    <section class="rolagem" aria-label="Tabela da classificação dos projetos" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">#</th><th scope="col">Projeto</th><th scope="col">Disciplina</th><th scope="col">Compl.</th><th scope="col">Justificativa da complexidade</th><th scope="col">Critérios</th></tr></thead>
+        <tbody>
+<tr class="top"><td class="num">1</td><td class="proj"><a href="lucas-ferreira-arandu.html">Arandu: plugin agêntico para Unity</a><span class="obs">Lucas F.</span></td><td>LIAA</td><td class="num">5</td><td class="just">plugin agêntico em tempo de execução no Unity</td><td class="num">92%</td></tr>
+<tr class="top"><td class="num">2</td><td class="proj"><a href="lucas-alves-atencao.html">App de atenção da filha durante o estudo</a><span class="obs">Lucas A.</span></td><td>LIAA</td><td class="num">4</td><td class="just">app móvel local com visão e coleta rotulada</td><td class="num">86%</td></tr>
+<tr class="top"><td class="num">3</td><td class="proj"><a href="cristian-jailbreak-ptbr.html">Juízes LLM para jailbreak em PT-BR</a><span class="obs">Cristhian</span></td><td>LIAA</td><td class="num">4</td><td class="just">tradução de datasets e juízes LLM em PT-BR</td><td class="num">86%</td></tr>
+<tr class="top"><td class="num">4</td><td class="proj"><a href="elton-recon.html">Recon AI</a><span class="obs">Elton</span></td><td>LIAA</td><td class="num">4</td><td class="just">pipeline de reconhecimento, CVE/EPSS e LLMs</td><td class="num">84%</td></tr>
+<tr class="top"><td class="num">5</td><td class="proj"><a href="leas-avaliacao-llm.html">LLMs como avaliadores de artefatos (T7 a T9)</a><span class="obs">Eduardo T., Reinaldo, Miguel</span></td><td>LEAS</td><td class="num">5</td><td class="just">LLMs executando artefatos em containers, com custo</td><td class="num">84%</td></tr>
+<tr><td class="num">6</td><td class="proj"><a href="maria-lurdes-incendio.html">Detecção de incêndios: validação de datasets de imagens</a><span class="obs">Maria de Lurdes, Maria Eduarda</span></td><td>LIAA e LEAS</td><td class="num">3</td><td class="just">curadoria e validação de datasets de imagens</td><td class="num">84%</td></tr>
+<tr><td class="num">7</td><td class="proj"><a href="carlos-vistorias.html">Marca, modelo e cor em fotos de vistoria veicular</a><span class="obs">Carlos</span></td><td>LIAA</td><td class="num">4</td><td class="just">dataset real curado para visão computacional</td><td class="num">83%</td></tr>
+<tr><td class="num">8</td><td class="proj"><a href="diego-acoes.html">Agente de teses de investimento</a><span class="obs">Diego</span></td><td>LIAA</td><td class="num">4</td><td class="just">agente de teses com simulação contra o mercado</td><td class="num">82%</td></tr>
+<tr><td class="num">9</td><td class="proj"><a href="gabriel-uml.html">UML × IA</a><span class="obs">Gabriel G.</span></td><td>LIAA</td><td class="num">3</td><td class="just">revisão de literatura e replicação planejada</td><td class="num">81%</td></tr>
+<tr><td class="num">10</td><td class="proj"><a href="fernando-saude-mental.html">Sinais de depressão e ansiedade em textos</a><span class="obs">Fernando</span></td><td>LIAA</td><td class="num">3</td><td class="just">levantamento de trabalhos e datasets em PT</td><td class="num">77%</td></tr>
+<tr><td class="num">11</td><td class="proj"><a href="jeorgel-pm25.html">Previsão de curto prazo de PM2.5 em Luanda</a><span class="obs">Jeorgel</span></td><td>LIAA</td><td class="num">3</td><td class="just">previsão de séries com diagnóstico do dataset</td><td class="num">77%</td></tr>
+<tr><td class="num">12</td><td class="proj"><a href="beatriz-scanners.html">Relatórios de scanners de vulnerabilidade para JSON</a><span class="obs">Beatriz, Guilherme K. · o site cita um terceiro colega de trio, não identificado</span></td><td>LIAA</td><td class="num">4</td><td class="just">extração com LLM, 7 formatos e ajuste fino local</td><td class="num">77%</td></tr>
+<tr><td class="num">13</td><td class="proj"><a href="alisson-emg.html">Classificação de gestos por EMG com TinyML</a><span class="obs">Alisson, Gabriel B.</span></td><td>LIAA</td><td class="num">5</td><td class="just">TinyML embarcado em ESP32 com sinais de sEMG</td><td class="num">76%</td></tr>
+<tr><td class="num">14</td><td class="proj"><a href="aparecido-firewall.html">Faro: regras de firewall geradas com IA</a><span class="obs">Aparecido</span></td><td>LIAA</td><td class="num">4</td><td class="just">integra Suricata, listas negras, IA e OPNsense via API</td><td class="num">76%</td></tr>
+<tr><td class="num">15</td><td class="proj"><a href="felipe-prd2spec.html">PRD2Spec</a><span class="obs">Filipe</span></td><td>LIAA</td><td class="num">4</td><td class="just">pipeline multiagente com avaliação às cegas</td><td class="num">75%</td></tr>
+<tr><td class="num">16</td><td class="proj"><a href="ulisses-pong.html">Pong com aprendizado por reforço</a><span class="obs">Ulisses</span></td><td>LIAA</td><td class="num">3</td><td class="just">agente de aprendizado por reforço em ambiente próprio</td><td class="num">74%</td></tr>
+<tr><td class="num">17</td><td class="proj"><a href="erickson.html">Detecção de tráfego malicioso com ML</a><span class="obs">Ericsson</span></td><td>LIAA</td><td class="num">3</td><td class="just">classificação supervisionada com curadoria de dataset</td><td class="num">72%</td></tr>
+<tr><td class="num">18</td><td class="proj"><a href="paulo-dislexia.html">Motor de dificuldade adaptativa para jogos de dislexia</a><span class="obs">Paulo</span></td><td>LIAA</td><td class="num">4</td><td class="just">jogo Unity com motor adaptativo de dificuldade</td><td class="num">70%</td></tr>
+<tr><td class="num">19</td><td class="proj"><a href="judith-smart-stock.html">Smart Stock Vision</a><span class="obs">Judith</span></td><td>LIAA</td><td class="num">3</td><td class="just">reconhecimento de produtos por visão</td><td class="num">69%</td></tr>
+<tr><td class="num">20</td><td class="proj"><a href="matheus-provedor.html">Detecção de anomalias na rede de um provedor</a><span class="obs">Matheus</span></td><td>LIAA</td><td class="num">4</td><td class="just">coleta Zabbix, correlação de incidentes e previsão</td><td class="num">67%</td></tr>
+<tr><td class="num">21</td><td class="proj"><a href="adilson-douglas-incidentes.html">Registro inteligente de incidentes no CESUP</a><span class="obs">Adilson, Douglas</span></td><td>LIAA</td><td class="num">4</td><td class="just">entrada multimodal, correlação e priorização</td><td class="num">66%</td></tr>
+<tr><td class="num">22</td><td class="proj"><a href="eric-pedro-andre-rubrik.html">Rubrik Pro: gateway multimodelo</a><span class="obs">Erik, Pedro, André</span></td><td>LIAA</td><td class="num">3</td><td class="just">gateway multimodelo com validação de esquema</td><td class="num">66%</td></tr>
+<tr><td class="num">23</td><td class="proj"><a href="jamilli-navega.html">Navega</a><span class="obs">Jamilli</span></td><td>LIAA</td><td class="num">3</td><td class="just">extração de fontes informais e chat</td><td class="num">65%</td></tr>
+<tr><td class="num">24</td><td class="proj"><a href="fernando-securepath.html">SecurePath CLI: scanner estático de segredos</a><span class="obs">Fernando</span></td><td>LEAS</td><td class="num">3</td><td class="just">scanner de segredos e avaliação por três LLMs</td><td class="num">65%</td></tr>
+<tr><td class="num">25</td><td class="proj"><a href="eduardo-silver-bullet.html">Silver Bullet: apoio inteligente à gestão de projetos</a><span class="obs">Eduardo J.</span></td><td>LIAA</td><td class="num">4</td><td class="just">agente com 50 tools sobre sistema real</td><td class="num">63%</td></tr>
+<tr><td class="num">26</td><td class="proj"><a href="alex-incidentes-artefatos.html">Base sintética de incidentes como artefato reprodutível</a><span class="obs">Alex</span></td><td>LEAS</td><td class="num">3</td><td class="just">base sintética anonimizada e reprodutível</td><td class="num">62%</td></tr>
+<tr><td class="num">27</td><td class="proj"><a href="leas-fluxo-artefatos.html">Novo sistema de avaliação de artefatos com IA</a><span class="obs">Cristhian, Beatriz</span></td><td>LEAS</td><td class="num">4</td><td class="just">processo e sistema de avaliação para o SBSeg</td><td class="num">59%</td></tr>
+<tr><td class="num">28</td><td class="proj"><a href="priscila-siem.html">LLMs avaliando regras de SIEM (Wazuh)</a><span class="obs">Priscila</span></td><td>LIAA</td><td class="num">3</td><td class="just">experimento de avaliação de regras com três LLMs</td><td class="num">58%</td></tr>
+<tr><td class="num">29</td><td class="proj"><a href="leas-eric-andre.html">Artigos de avaliação de artefatos, GitExpert Check e auditoria de senhas</a><span class="obs">Erik, André</span></td><td>LEAS</td><td class="num">2</td><td class="just">artigos e dois artefatos de segurança simples</td><td class="num">57%</td></tr>
+<tr><td class="num">30</td><td class="proj"><a href="mluiza-mariana-ecommerce.html">Inteligência multidimensional para e-commerce</a><span class="obs">Maria Luiza, Mariana</span></td><td>LIAA</td><td class="num">3</td><td class="just">scraping próprio e análise por aspectos</td><td class="num">54%</td></tr>
+<tr><td class="num">31</td><td class="proj"><a href="gian-dentia.html">Dentia: apoio ao diagnóstico odontológico</a><span class="obs">Gian</span></td><td>LIAA</td><td class="num">4</td><td class="just">base validada por especialista e radiografias</td><td class="num">50%</td></tr>
+<tr><td class="num">32</td><td class="proj"><a href="leonardo-viagem.html">Paradas de viagem com IA</a><span class="obs">Leonardo, Guilherme V., Emilly</span></td><td>LIAA</td><td class="num">3</td><td class="just">app móvel com ranqueamento por IA</td><td class="num">47%</td></tr>
+<tr><td class="num">33</td><td class="proj"><a href="maicon-rag-legado.html">RAG local para manutenção de sistemas legados</a><span class="obs">Maicon</span></td><td>LIAA</td><td class="num">4</td><td class="just">RAG local sobre código, banco e chamados</td><td class="num">31%</td></tr>
+<tr><td class="num">34</td><td class="proj"><a href="emanuel-mentoria.html">Mentoria</a><span class="obs">Emanuel</span></td><td>LIAA</td><td class="num">4</td><td class="just">plataforma agêntica de microaprendizagem</td><td class="num">27%</td></tr>
+<tr><td class="num">35</td><td class="proj"><a href="julio-ids2017.html">Tráfego benigno ou malicioso no CIC-IDS2017</a><span class="obs">Júlio</span></td><td>LIAA</td><td class="num">2</td><td class="just">classificação clássica em dataset público</td><td class="num">21%</td></tr>
+<tr><td class="num">36</td><td class="proj"><a href="edlin-rag-uml.html">Livro de UML interativo com IA</a><span class="obs">Edlin</span></td><td>LIAA</td><td class="num">2</td><td class="just">proposta de reescrita de material com IA</td><td class="num">21%</td></tr>
+<tr><td class="num">37</td><td class="proj"><a href="guilherme-estudos.html">Assistente de estudos com IA</a><span class="obs">Guilherme</span></td><td>LIAA</td><td class="num">2</td><td class="just">proposta sem implementação</td><td class="num">21%</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </section>
+</main>
+</body>
+</html>
