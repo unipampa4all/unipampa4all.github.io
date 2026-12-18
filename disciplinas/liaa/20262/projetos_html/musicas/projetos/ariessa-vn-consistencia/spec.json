@@ -1,0 +1,17 @@
+{
+  "titulo": "O Morto Pediu o Sal",
+  "legenda": "Japanese city pop with a playful mystery twist, groovy and nostalgic late-night mood, female lead vocals singing in Brazilian Portuguese, slap bass, glossy Rhodes electric piano, clean funky guitar cutting, tight brass stabs, lush strings, finger snaps, four-on-the-floor drums with crisp hi-hats, rhythm-game polish, layered female harmonies in the chorus, high fidelity, professional mix",
+  "idioma": "pt",
+  "bpm": 112,
+  "tom": "F minor",
+  "compasso": "4",
+  "duracao": 210,
+  "passos": 60,
+  "guidance": 7.0,
+  "dit": "acestep-v15-xl-sft",
+  "lm": "acestep-5Hz-lm-4B",
+  "letra_por": "Claude (claude-opus-5-5)",
+  "inspiracao": "A Mio, guia do site em forma de visual novel, canta ao som de city pop japonês o caso do Marco, que morre na ponte e pede o sal no jantar três cenas depois.",
+  "estilo": "City pop japonês",
+  "descricao": "City pop com baixo slap, Rhodes e metais em que a Mio conta como a ferramenta achou os trinta e dois erros escondidos e deixa a última palavra para quem escreve."
+}

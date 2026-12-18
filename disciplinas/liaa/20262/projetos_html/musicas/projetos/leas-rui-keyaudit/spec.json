@@ -1,0 +1,17 @@
+{
+  "titulo": "Funciona na Sua?",
+  "legenda": "Energetic Brazilian alternative rock with 90s comedy rock and punk rock spirit, male lead vocals singing in Brazilian Portuguese with a slightly raspy, sarcastic and theatrical delivery, male gang vocals shouting the anthemic chorus, catchy distorted electric guitar riffs, groovy prominent bass, powerful acoustic drums with explosive fills, half-time bass and drums breakdown, melodic guitar solo, abrupt comedic ending, organic live band sound, high fidelity, professional mix",
+  "idioma": "pt",
+  "bpm": 142,
+  "tom": "E minor",
+  "compasso": "4",
+  "duracao": 210,
+  "passos": 60,
+  "guidance": 7.0,
+  "dit": "acestep-v15-xl-sft",
+  "lm": "acestep-5Hz-lm-4B",
+  "letra_por": "Claude (claude-opus-5-5)",
+  "inspiracao": "A pergunta que guiou o semestre de Rui, o que alguém precisa receber para usar um artefato e conferir seus resultados, cantada no rock alternativo bem-humorado que ele mesmo escolheu para a música do KeyAudit.",
+  "estilo": "Rock alternativo cômico",
+  "descricao": "Rock alternativo com humor, guitarras distorcidas e coro de turma sobre o KeyAudit, os fluxogramas de avaliação e as três LLMs julgando o AdminForge."
+}
