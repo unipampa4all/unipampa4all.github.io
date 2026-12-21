@@ -1,0 +1,17 @@
+{
+  "titulo": "A Matemática Decide Quanto",
+  "legenda": "Brazilian axé music, festive Salvador carnival energy, male lead vocals singing in Brazilian Portuguese, timbau and surdo percussion, bright brass section fanfares, funky electric guitar riffs, handclaps, crowd call-and-response backing vocals, danceable upbeat groove, catchy singalong chorus, high fidelity, professional mix",
+  "idioma": "pt",
+  "bpm": 132,
+  "tom": "D major",
+  "compasso": "4",
+  "duracao": 210,
+  "passos": 60,
+  "guidance": 7.0,
+  "dit": "acestep-v15-xl-sft",
+  "lm": "acestep-5Hz-lm-4B",
+  "letra_por": "Claude (claude-opus-5-5)",
+  "inspiracao": "O Macro Manager, bot de Discord em que o LLM escolhe os alimentos e o solver calcula as gramas, cantado como axé de carnaval, com o pastel no café e a picanha no almoço que o bot replaneja.",
+  "estilo": "Axé music",
+  "descricao": "Axé com timbau, surdo e metais sobre o Macro Manager, em que o modelo escolhe o que comer, a matemática decide quanto e cada meta fecha em cinco por cento."
+}
